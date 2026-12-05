@@ -2,6 +2,8 @@
 
 Çalışma alanı Beytepe Kampüsü ve yakın çevresidir. Taslak, çağrı operatörünün ve görevlendirilen ambulans ekibinin aynı olayı kendi ekranlarında nasıl takip edeceğini gösterir.
 
+> Bu belge ekran maketini ve örnek akışı gösterir. Güncel kapsam, veri modeli ve kabul ölçütleri için [README](README.md) geçerlidir.
+
 ## Operatör ekranı
 
 ```text
@@ -18,7 +20,7 @@ Operatör bir çağrıyı seçince harita konuma odaklanır ve yakın zamandaki 
 
 ## Ambulans ekibi ekranı
 
-Sol tarafta olay konumu, kapalı yol ve seçilen güzergâh görünür. Sağ tarafta tahmini varış süresi, yapay vaka özeti ve ekip tarafından işaretlenebilen örnek hazırlık listesi yer alır. Vaka özeti yalnızca atanan ekip için görünür. Özetin görüntülenmesi erişim kaydına yazılır.
+Sol tarafta olay konumu, kapalı yol ve seçilen güzergâh görünür. Sağ tarafta senaryoya ait süre tahmini ile varsa yapay vaka kartı görülür. Kart yalnızca aktif ataması bulunan ekip için ve örnek hasta eşleşmesi doğrulandığında açılır. Görüntüleme işlemi kayda alınır.
 
 ## Sunum akışı
 
@@ -30,17 +32,31 @@ Sol tarafta olay konumu, kapalı yol ve seçilen güzergâh görünür. Sağ tar
 
 ## Veritabanı taslağı
 
-| Varlık | Tuttuğu bilgi ve ilişkisi |
-| --- | --- |
-| Çağrı | Bildirim zamanı, bildirilen konum, kısa açıklama ve varsa bağlı olay |
-| Olay | Doğrulanan konum, durum ve varsa atanan ambulans. Birden fazla çağrı aynı olaya bağlanabilir. |
-| Ambulans | Başlangıç konumu ve müsaitlik durumu |
-| Rota | Bir olay için aday güzergâh ve örnek seyahat süresi |
-| Yol Kesimi | Yol geometrisi ve kapanma durumu |
-| Rota Kesimi | Bir rotanın geçtiği yol kesimleri ve geçiş sırası |
-| Vaka Özeti | Bir olaya ait yapay özet ve örnek hazırlık maddeleri |
-| Erişim Kaydı | Vaka özetine hangi ekip üyesinin ne zaman eriştiği |
+Güncel varlık listesi ve ilişkiler [README'deki veri modeli](README.md#5-veri-modeli-ve-bütünlük) bölümündedir. Maket, özellikle çağrı–olay ilişkisinin operatör kararıyla kurulmasını, ambulansın görevlendirilmesini ve aday rotaların yol kapanmalarına göre karşılaştırılmasını gösterir.
 
 ## İlk prototipin sınırı
 
 Demo için küçük bir yol ağı, iki veya üç önceden tanımlı rota ve yapay çağrı kayıtları kullanılacak. Haritada yakın çağrılar ve rota durumu iki ayrı kararı destekler. Sonraki tasarım aşamasında bu taslak üzerinden ER, kullanım senaryosu, sıralama ve durum makinesi diyagramları çizilecek.
+
+## Doğrulama senaryoları ve başarı ölçütleri
+
+| Durum | Beklenen davranış |
+| --- | --- |
+| Aynı olay iki kişi tarafından bildiriliyor | Sistem açık olayı aday olarak gösterir. Operatör onayıyla iki çağrı da aynı olaya bağlanır ve iki kayıt korunur. |
+| Yakın konum ve zamanda ayrı bir acil olay oluşuyor | Operatör bildirimi ayrı olay olarak açabilir. Sistem yakınlık nedeniyle çağrı veya ekip ataması üzerinde otomatik karar vermez. |
+| Aynı kişi durum değişikliğini bildiriyor | Operatör yeni bilgiyi açık olaya ekleyebilir. Yeni bildirim ayrı kayıt olarak korunur. |
+| Yanlış eşleşme operatörce fark ediliyor | Operatör çağrıyı ayırabilir ve düzeltme geçmişi tutulur. |
+| Konum yaklaşık veya eksik | Ekran, konum bilgisinin kesinliğini belirtir. Konum eksikse eşleşme uyarısı üretmeden operatör incelemesine izin verir. |
+| Bir rota kapalı, diğer rota açık | Sistem kapalı rotayı işaretler ve açık adaylar arasından tahmini süresi en düşük olanı gösterir. |
+| Bütün aday rotalar kapalı | Ekran kullanılabilir aday rota bulunmadığını gösterir. |
+| Arayan farklı bir kişi veya hasta bilgisi belirsiz | Çağrı akışı devam eder. Yanlış kişiye ait vaka kartı açılmaz. |
+
+### PostGIS doğrulaması
+
+1. Yeni çağrı için yakın konum ve zamandaki açık olayları getir.
+2. Mevcut bir olaya bağlı çağrıları zaman ve olay konumuna uzaklıklarıyla listele.
+3. Olay konumuna yakın, müsait ambulans adaylarını getir.
+4. Olay zamanı itibarıyla kapalı kesim kullanan aday rotaları bul.
+5. Açık adayları tahmini süreye göre sırala. Açık aday bulunmayan olayı ayrı bir sonuçla göster.
+
+Deneme verisinde metre birimli uygun bir koordinat sistemi ve açıkça belgelenmiş örnek zaman/mesafe eşikleri kullanılacaktır. Eşikler test verisi içindir. Güzergâh süreleri simülasyon değerleridir. Ödevdeki en az 200 yapay kayıt, çağrı ve olay örnekleri ağırlıklı olacak şekilde ilişkili tablolara dağıtılacaktır. Sonuç tablosu, her örnek için beklenen ve elde edilen sonucu gösterecektir.
