@@ -1,0 +1,33 @@
+erDiagram
+    OLAY o|..o{ CAGRI : "güncel bağ"
+    CAGRI ||..o{ CAGRI_KARARI : "karar geçmişi"
+    OLAY o|..o{ CAGRI_KARARI : "önceki olay"
+    OLAY o|..o{ CAGRI_KARARI : "yeni olay"
+
+    CAGRI {
+        bigint cagri_id PK
+        uuid gonderim_id UK "Yeniden denemede aynı değer"
+        timestamptz bildirim_zamani
+        geometry bildirilen_konum "Nokta, boş olabilir"
+        text konum_kesinligi "Kesin, yaklaşık veya bilinmiyor"
+        bigint guncel_olay_id FK "İnceleme sırasında boş olabilir"
+    }
+
+    OLAY {
+        bigint olay_id PK
+        geometry olay_konumu "Nokta, doğrulama beklerken boş olabilir"
+        text olay_turu
+        timestamptz acilis_zamani
+        text durum
+    }
+
+    CAGRI_KARARI {
+        bigint karar_id PK
+        bigint cagri_id FK
+        bigint onceki_olay_id FK "İlk kararda boş olabilir"
+        bigint yeni_olay_id FK "Çağrı ayrıldığında boş olabilir"
+        text karar_turu "Bağla, yeni olay aç veya ayır"
+        text operator_kodu "Yapay kullanıcı kodu"
+        timestamptz karar_zamani
+        text gerekce
+    }

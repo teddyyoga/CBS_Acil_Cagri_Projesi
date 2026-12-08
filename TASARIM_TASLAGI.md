@@ -4,6 +4,10 @@
 
 > Bu belge ekran maketini ve örnek akışı gösterir. Güncel kapsam, veri modeli ve kabul ölçütleri için [README](README.md) geçerlidir.
 
+## Bildirim gönderen kullanıcı ekranı
+
+Kullanıcı **Acil Bildirim Gönder** düğmesine dokunur. Dijital bildirim operatör kuyruğuna düşer. Ekran, sunucu onayıyla “Bildirim alındı” gösterir. Bağlantı sorunu olduğunda aynı gönderim güvenle yeniden denenebilir. Konum yoksa bildirim kaydedilir ve operatöre konum eksik olarak gösterilir.
+
 ## Operatör ekranı
 
 ```text
@@ -49,7 +53,7 @@ Demo için küçük bir yol ağı, iki veya üç önceden tanımlı rota ve yapa
 | Konum yaklaşık veya eksik | Ekran, konum bilgisinin kesinliğini belirtir. Konum eksikse eşleşme uyarısı üretmeden operatör incelemesine izin verir. |
 | Bir rota kapalı, diğer rota açık | Sistem kapalı rotayı işaretler ve açık adaylar arasından tahmini süresi en düşük olanı gösterir. |
 | Bütün aday rotalar kapalı | Ekran kullanılabilir aday rota bulunmadığını gösterir. |
-| Arayan farklı bir kişi veya hasta bilgisi belirsiz | Çağrı akışı devam eder. Yanlış kişiye ait vaka kartı açılmaz. |
+| Bildiren farklı bir kişi veya hasta bilgisi belirsiz | Çağrı akışı devam eder. Yanlış kişiye ait vaka kartı açılmaz. |
 
 ### PostGIS doğrulaması
 

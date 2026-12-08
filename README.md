@@ -2,11 +2,11 @@
 
 GMT 352 Coğrafi Bilgi Sistemleri final projesi · Tasarım ve uygulama planı
 
-> Eğitim simülasyonu. Çağrılar, ambulanslar, süreler ve vaka bilgileri yapaydır. Proje gerçek acil çağrı almaz. Tasarım kararları ve kabul ölçütleri aşağıda tanımlanmıştır. Uygulama ve sorgu sonuçları geliştirildikçe ayrıca raporlanacaktır.
+> Eğitim simülasyonu. Çağrılar, ambulanslar, süreler ve vaka bilgileri yapaydır. Proje yalnızca uygulama içi, yapay olay bildirimleri alır. Tasarım kararları ve kabul ölçütleri aşağıda tanımlanmıştır. Uygulama ve sorgu sonuçları geliştirildikçe ayrıca raporlanacaktır.
 
 ## 1. Problem, amaç ve başarı tanımı
 
-Aynı olayı birden fazla kişi bildirebilir. Birbirine yakın iki bildirim aynı olaya ait olabileceği gibi farklı acil durumları da anlatabilir. Ayrıca bir yol kapanması, ekibin kullanabileceği güzergâhları değiştirebilir.
+Kullanıcı uygulamadaki **Acil Bildirim Gönder** düğmesine bir kez dokunarak operatör paneline dijital bildirim iletir. Buradaki çağrı, uygulama üzerinden oluşturulan bildirim kaydıdır. Aynı olayı birden fazla kişi bildirebilir. Birbirine yakın iki bildirim aynı olaya ait olabileceği gibi farklı acil durumları da anlatabilir. Ayrıca bir yol kapanması, ekibin kullanabileceği güzergâhları değiştirebilir.
 
 Bu proje iki soruyu inceler:
 
@@ -23,26 +23,27 @@ Proje, acil sağlık hizmetine erişimi destekleyen bir iş akışını inceleme
 - **Temel teslim:** GeoPackage katmanları, QGIS DB Manager ile PostGIS aktarımı, ilişkisel model, diyagramlar, en az 200 yapay kayıt, en az beş sorgu ve örnek sonuç haritaları. Ekran taslağı akışı anlatır.
 - **Rota modeli:** Küçük bir ağda hazırlanmış bağlantılı aday güzergâhlar karşılaştırılır. Süreler senaryo girdisidir. Tüm ağ için en hızlı rotayı bulma iddiası kapsam dışıdır.
 - **Vaka kartı:** Özgün ekip hazırlığı fikrini göstermek için kısa, isteğe bağlı bir ekran. Kartta yapay bir vaka kodu, operatörün örnek notu, kayıt zamanı ve ekipçe onaylanabilir genel hazırlık listesi bulunabilir.
-- **Uygulama sınırı:** 112 ve e-Nabız bağlantısı, gerçek konum takibi, çağrı kaydı veya ses kaydı, tam sağlık geçmişi, tahlil sonuçları, canlı trafik, çağrı sahibinin puanlanması, otomatik ekip atama, teşhis ve tedavi önerileri kapsam dışıdır.
+- **Uygulama sınırı:** 112 ve e-Nabız bağlantısı, gerçek konum takibi, telefon görüşmesi ve ses kaydı, tam sağlık geçmişi, tahlil sonuçları, canlı trafik, çağrı sahibinin puanlanması, otomatik ekip atama, teşhis ve tedavi önerileri kapsam dışıdır.
 
 ## 3. Paydaşlar, yetkiler ve ekranlar
 
 | Paydaş | Erişim ve karar |
 | --- | --- |
+| Bildirim gönderen kullanıcı | Uygulama üzerinden tek tuşla bildirim gönderir. Gönderim ve kayıt durumunu görür. |
 | Çağrı operatörü | Bildirimi ve haritadaki aday olayları görür. Olayla ilişkilendirir, ayrı olay açar, düzeltir veya ek bilgiyi kaydeder. Ekip görevlendirme kararı operatöre aittir. |
 | Görevlendirilen ekip | Kendi aktif atamasının olay konumunu, konumun kesinliğini, rota durumunu ve varsa yapay vaka kartını görür. |
 | Eğitmen veya demo izleyicisi | Yalnızca örnek haritaları, yapay verileri ve proje belgelerini inceler. |
 | Veri hazırlayan proje ekibi | Yapay kayıt üretir, veri kaynaklarını ve izinleri belgelendirir, testleri çalıştırır. |
 
-Operatör ekranında çağrı listesi, harita ve eşleşme paneli bulunur. Olası eşleşme, mesafe ve zaman farkıyla açıklanır. Ekip ekranında olay noktası, rota seçenekleri, yaklaşım yönü ve varsa vaka kartı bulunur. Belirsizlikler metinle de gösterilir. Renk tek başına anlam taşımaz. Ekran maketinde gösterilen rol ayrımı, çalışan bir uygulamaya dönüşürse veri erişimi katmanında da uygulanır.
+Kullanıcı ekranında simülasyon etiketi, **Acil Bildirim Gönder** düğmesi ve gönderim durumu bulunur. Operatör ekranında çağrı listesi, harita ve eşleşme paneli bulunur. Olası eşleşme, mesafe ve zaman farkıyla açıklanır. Ekip ekranında olay noktası, rota seçenekleri, yaklaşım yönü ve varsa vaka kartı bulunur. Belirsizlikler metinle de gösterilir. Renk tek başına anlam taşımaz. Ekran maketinde gösterilen rol ayrımı, çalışan bir uygulamaya dönüşürse veri erişimi katmanında da uygulanır.
 
 ## 4. İş akışı ve karar kuralları
 
-1. **Çağrıyı kaydet.** Her bildirim kendi kimliğini ve zamanını alır. Çağıranın konumu ile bildirilen olay konumu ayrı kavramlardır. Konum doğruluğu kesin, yaklaşık veya bilinmiyor şeklinde işaretlenir. Bu demoda arayanın kişisel bilgileri toplanmaz.
+1. **Uygulamadan tek tuşla bildir.** Düğmeye dokunulduğunda uygulama bir gönderim kimliği üretir. Sistem kayıt zamanını ekler ve bildirimi operatörün kuyruğuna alır. Demo önceden hazırlanmış konumları kullanır. Bildirenin cihaz konumu olay konumundan farklı olabilir. Olay konumu bilinmiyorsa bildirim yine kaydedilir ve konum eksik olarak işaretlenir. Uygulama sunucu onayından sonra “Bildirim alındı” gösterir. Bağlantı kesilirse gönderimin doğrulanamadığını belirtir ve aynı kimlikle yeniden denemeye izin verir.
 2. **Aday olayları bul.** Örnek başlangıç parametreleri 100 metre ve 5 dakikadır. Eşikler senaryo testine aittir ve sonuçlarla birlikte kaydedilir. Yalnızca açık olaylar adaydır. Zaman karşılaştırması olayın son bildiriminin kayıt zamanına göre yapılır. Olay türü ve konum kesinliği operatöre bağlam sağlar. Eksik konumda çağrı kaydı korunur ve operatör incelemesi devam eder.
 3. **Kararı operatöre bırak.** Operatör çağrıyı açık olaya bağlayabilir, yeni olay açabilir veya incelemede tutabilir. Aynı kişi tekrar bildirim yaparsa yeni bilgi eklenebilir. Sonradan yanlış bağlantı saptanırsa ilişki düzeltilir, önceki karar ve gerekçe geçmişte tutulur. Yakınlık tek başına asılsız ihbar, düşük öncelik veya çağrı reddi gerekçesi olamaz.
 4. **Atamayı ve rotayı değerlendir.** Sorgu müsait ambulans adaylarını listeler. Kuş uçuşu yakınlığı bir ön eleme ölçütüdür. Operatör seçimi sonrası yalnızca seçilen ambulans ve olaya ait, doğru yönde bağlanan aday rotalar karşılaştırılır. Senaryo anındaki kapanmalar uygulanır. Kapanma durumu bilinmeyen rota doğrulama gerektirir. Açık aday yoksa bu sonuç açıkça gösterilir.
-5. **Ekip bilgilerini göster.** Vaka kartı yalnızca aktif atamaya bağlı ve örnek hasta eşleşmesi doğrulanmışsa açılır. Arayan kişi hasta olarak varsayılmaz. Kartın bulunmaması çağrı ve rota akışını durdurmaz. Kart görüntüleme ve atama değişiklikleri kayda alınır.
+5. **Ekip bilgilerini göster.** Vaka kartı yalnızca aktif atamaya bağlı ve örnek hasta eşleşmesi doğrulanmışsa açılır. Bildiren kişi hasta olarak varsayılmaz. Kartın bulunmaması çağrı ve rota akışını durdurmaz. Kart görüntüleme ve atama değişiklikleri kayda alınır.
 
 ## 5. Veri modeli ve bütünlük
 
@@ -60,7 +61,7 @@ Operatör ekranında çağrı listesi, harita ve eşleşme paneli bulunur. Olas�
 | Vaka Özeti | Olaya bağlı isteğe bağlı yapay vaka kartı. |
 | Erişim Kaydı | Vaka kartı görüntüleme girişiminin rolü, zamanı ve sonucu. Sağlık içeriği burada tekrarlanmaz. |
 
-Yabancı anahtarlar, zorunlu alanlar ve durum kısıtları şemada tanımlanır. Bir çağrının en fazla bir güncel olay bağlantısı olur. Bağlantı değişikliği ile karar kaydı tek işlemde yazılır. Tekrarlanan aynı kayıt gönderimi için çağrı kimliği kullanılır. Ayrı kişilerce yapılan farklı bildirimlerin her biri korunur. Yol kesimi süreleri pozitif olmalı ve rota kesimleri birbirine bağlanmalıdır. Eksik veya eski konum, kapanma ve müsaitlik bilgisinin etkisi örneklerde ayrıca gösterilir.
+Yabancı anahtarlar, zorunlu alanlar ve durum kısıtları şemada tanımlanır. Bir çağrının en fazla bir güncel olay bağlantısı olur ve gönderim kimliği benzersizdir. Bağlantı değişikliği ile karar kaydı tek işlemde yazılır. Aynı gönderim kimliğiyle yapılan yeniden deneme mevcut kaydı döndürür. Kullanıcının bilinçli olarak başlattığı yeni bildirim yeni bir kimlik alır. Ayrı kişilerce yapılan farklı bildirimlerin her biri korunur. Yol kesimi süreleri pozitif olmalı ve rota kesimleri birbirine bağlanmalıdır. Eksik veya eski konum, kapanma ve müsaitlik bilgisinin etkisi örneklerde ayrıca gösterilir.
 
 ## 6. Veri hazırlama ve CBS yöntemi
 
@@ -87,7 +88,7 @@ Sonuçlar için beklenen/elde edilen karşılaştırması hazırlanır. Bilinen 
 | Risk | Önlem ve geçme koşulu |
 | --- | --- |
 | Yakın iki olayın karışması veya bir olayın kaçırılması | Eşleşme açıklanır ve operatör kararı gerekir. İki yakın ama ayrı olay testi farklı olay kayıtlarıyla tamamlanır. Eşik dışındaki benzer bildirim elle incelenebilir. |
-| Tekrar aramanın kötüye kullanım sayılması | Arama kotası, kişi puanı ve otomatik engel yoktur. Durum değişikliği bildirimi yeni çağrı kaydı olarak korunur ve açık olaya eklenebilir. |
+| Yeni bildirimin kötüye kullanım sayılması | Bildirim sıklığına dayalı kota, kişi puanı ve otomatik engel uygulanmaz. Durum değişikliği bildirimi yeni çağrı kaydı olarak korunur ve açık olaya eklenebilir. |
 | Hatalı, eksik veya teyitsiz konum | Konum kesinliği ve zaman görünür. Eksik konumda operatör incelemesi sürer, yanlış kesinlikte bir nokta gösterilmez. |
 | Çakışan operatör işlemleri veya yanlış bağlantı | Kaydetme sırasında güncel durum yeniden kontrol edilir. Çift aktif atama engellenir. Düzeltme sonrası önceki karar geçmişte kalır. |
 | Kapanma süresi, yol yönü veya rota bağlantısı hatası | Kapanma başlangıcı ve bitişi, tek yön ve bağlantısız rota ayrı ayrı sınanır. Kapalı veya yönü geçersiz aday uygun olarak görünmez. |
@@ -95,7 +96,7 @@ Sonuçlar için beklenen/elde edilen karşılaştırması hazırlanır. Bilinen 
 | Yanlış hastaya ait kart veya yetkisiz erişim | Eşleşme belirsizse kart açılmaz. Farklı ekibin erişimi reddedilir. Atama bittikten sonra erişim sonlanır. |
 | Kamusal depoya özel veri ya da izinsiz katman eklenmesi | Yayımlanacak dosyalar ve Git geçmişi gözden geçirilir. Gerçek kişi verisi, hesap bilgisi ve lisansı belirsiz katman yayımlanmaz. |
 | Simülasyonun gerçek sistem sanılması | Demo ekranı ve haritalar yapay örnek etiketi taşır. Yerel prototip dış sistemlere çağrı veya ekip emri göndermez. |
-| Bölgeye veya kişiye karşı ayrımcılık ve kullanım güçlüğü | Aday eşleşme kişisel özelliklere ve geçmiş aramalara dayanmaz. Karar gerekçeleri görünür, simgeler metinle desteklenir. |
+| Bölgeye veya kişiye karşı ayrımcılık ve kullanım güçlüğü | Aday eşleşme kişisel özelliklere ve geçmiş bildirimlere dayanmaz. Karar gerekçeleri görünür, simgeler metinle desteklenir. |
 
 ## 9. Hukuki ve etik değerlendirme
 
