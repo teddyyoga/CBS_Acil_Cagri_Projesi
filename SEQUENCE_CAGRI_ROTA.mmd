@@ -1,0 +1,23 @@
+sequenceDiagram
+    autonumber
+    actor K as Bildirim Gonderen Kullanici
+    participant APP as Uygulama
+    participant DB as PostGIS Veritabani
+    actor OP as Cagri Operatoru
+    actor EK as Gorevlendirilen Ekip
+
+    K->>APP: Acil Bildirim Gonder (gonderim_id, konum, zaman)
+    APP->>DB: Cagriya kayit ekle / gonderim_id kontrol et
+    DB-->>APP: Kayit onayi
+    APP-->>K: "Bildirim alindi"
+
+    OP->>DB: Yeni cagri icin yakin acik olaylari sorgula (S1)
+    DB-->>OP: Mesafe, zaman farki ve konum kesinligi listesi
+    OP->>DB: Cagriyi olaya bagla veya yeni olay ac (CAGRI + CAGRI_KARARI)
+
+    OP->>DB: Musait ambulanslari ve aday rotalari kontrol et (S3, S4, S5)
+    DB-->>OP: Kapanmadan etkilenmeyen acik rotalar ve tahmini sureler
+    OP->>DB: Ambulans gorevlendirmesi olustur (GOREVLENDIRME)
+
+    EK->>DB: Aktif gorevlendirme, rota ve vaka karti yetkisini dogrula
+    DB-->>EK: Olay, uygun rota ve dogrulanmis vaka ozeti (ERISIM_KAYDI)

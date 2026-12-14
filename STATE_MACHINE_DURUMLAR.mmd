@@ -1,0 +1,15 @@
+stateDiagram-v2
+    [*] --> Beklemede : Bildirim alindi (gonderim_id kaydedildi)
+    Beklemede --> Bagli : Operator mevcut olaya bagladi
+    Beklemede --> YeniOlayActi : Operator yeni olay acti ve bagladi
+    Beklemede --> Incelemede : Konum eksik / belirsiz veya kararsiz
+
+    Incelemede --> Bagli : Operator olaya bagladi
+    Incelemede --> YeniOlayActi : Operator yeni olay acti
+
+    Bagli --> Ayrilmis : Operator yanlis eslesmeyi ayirdi
+    Ayrilmis --> Bagli : Operator baska olaya bagladi
+    Ayrilmis --> YeniOlayActi : Operator yeni olay acti
+
+    Bagli --> [*] : Olay kapandi
+    YeniOlayActi --> [*] : Olay kapandi
