@@ -17,6 +17,8 @@ stateDiagram-v2
     state "Kapalı" as Kapali
     [*] --> Incelemede : Dijital bildirim kaydedildi
     Incelemede --> Incelemede : Konum eksik veya karar bekleniyor
+    Incelemede --> Incelemede : İsteğe bağlı ek bilgi kaydedildi
+    Bagli --> Bagli : İsteğe bağlı ek bilgi kaydedildi
     Incelemede --> Bagli : Operatör mevcut olaya bağladı
     Incelemede --> Bagli : Operatör yeni olay açtı ve bağladı
     Bagli --> Incelemede : Operatör yanlış bağlantıyı ayırdı

@@ -28,6 +28,11 @@ sequenceDiagram
     end
 
     O->>A: Bildirimi incele
+    opt Kullanıcı kayıt onayından sonra bilgi ekler
+        K->>A: Kimin için, kısa açıklama veya olay konumu
+        A->>DB: Aynı bildirim kimliğine ek bilgiyi kaydet
+        A-->>O: Mevcut bildirimin ek bilgisi
+    end
     opt Olay konumu mevcut
         A->>DB: Yakın açık olayları sorgula (S1)
         DB-->>A: Adaylar, mesafe ve zaman farkı

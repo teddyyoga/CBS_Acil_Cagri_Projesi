@@ -1,4 +1,4 @@
-# Beytepe Acil Çağrı Eşleştirme ve Ambulans Rota Simülasyonu
+# Acil Çağrı Eşleştirme ve Ambulans Rota Simülasyonu
 
 GMT 352 Coğrafi Bilgi Sistemleri final projesi · Tasarım ve uygulama planı
 
@@ -19,7 +19,7 @@ Proje, acil sağlık hizmetine erişimi destekleyen bir iş akışını inceleme
 
 ## 2. Çalışma alanı ve proje sınırları
 
-- **Çalışma alanı:** Beytepe Kampüsü ve yakın çevresi. Kampüs sınırı, kamusal girişler, örnek yol kesimleri, aday rotalar ve yapay olay noktaları modellenir.
+- **Çalışma alanı:** Pilot çalışma alanı daha sonra belirlenecek. Seçilen alanda çalışma sınırı, yol kesimleri, aday rotalar ve yapay olay noktaları modellenir.
 - **Temel teslim:** GeoPackage katmanları, QGIS DB Manager ile PostGIS aktarımı, ilişkisel model, diyagramlar, tablo başına en az 200 satır hedefi, en az beş sorgu ve örnek sonuç haritaları. Ekran taslağı akışı anlatır.
 - **Rota modeli:** Küçük bir ağda hazırlanmış bağlantılı aday güzergâhlar karşılaştırılır. Süreler senaryo girdisidir. Tüm ağ için en hızlı rotayı bulma iddiası kapsam dışıdır.
 - **Vaka kartı:** Özgün ekip hazırlığı fikrini göstermek için kısa, isteğe bağlı bir ekran. Kartta yapay bir vaka kodu, operatörün örnek notu, kayıt zamanı ve ekipçe onaylanabilir genel hazırlık listesi bulunabilir.
@@ -29,7 +29,7 @@ Proje, acil sağlık hizmetine erişimi destekleyen bir iş akışını inceleme
 
 | Paydaş | Erişim ve karar |
 | --- | --- |
-| Bildirim gönderen kullanıcı | Uygulama üzerinden tek tuşla bildirim gönderir. Gönderim ve kayıt durumunu görür. |
+| Bildirim gönderen kullanıcı | Uygulama üzerinden tek tuşla bildirim gönderir. Gönderim durumunu görür ve kayıt onayından sonra isteğe bağlı olarak açıklama veya olay konumu ekler. |
 | Çağrı operatörü | Bildirimi ve haritadaki aday olayları görür. Olayla ilişkilendirir, ayrı olay açar, düzeltir veya ek bilgiyi kaydeder. Ekip görevlendirme kararı operatöre aittir. |
 | Görevlendirilen ekip | Kendi aktif atamasının olay konumunu, konumun kesinliğini, rota durumunu ve varsa yapay vaka kartını görür. |
 | Eğitmen veya demo izleyicisi | Yalnızca örnek haritaları, yapay verileri ve proje belgelerini inceler. |
@@ -40,6 +40,7 @@ Kullanıcı ekranında simülasyon etiketi, **Acil Bildirim Gönder** düğmesi 
 ## 4. İş akışı ve karar kuralları
 
 1. **Uygulamadan tek tuşla bildir.** Düğmeye dokunulduğunda uygulama bir gönderim kimliği üretir. Sistem kayıt zamanını ekler ve bildirimi operatörün kuyruğuna alır. Demo önceden hazırlanmış konumları kullanır. Bildirenin cihaz konumu olay konumundan farklı olabilir. Olay konumu bilinmiyorsa bildirim yine kaydedilir ve konum eksik olarak işaretlenir. Uygulama sunucu onayından sonra “Bildirim alındı” gösterir. Bağlantı kesilirse gönderimin doğrulanamadığını belirtir ve aynı kimlikle yeniden denemeye izin verir.
+   - **İsteğe bağlı ek bilgi.** Sunucu onayından sonra “Kimin için?” (Kendim için / Başka biri için / Belirtemiyorum) ve “Ne oldu?” alanları açılır. Kullanıcı kısa bir açıklama veya olay konumu ekleyebilir ya da ekranı geçebilir. Ek bilgi aynı bildirim kimliğine kaydedilir ve operatöre gösterilir. İlk bildirim ve operatör incelemesi bu alanları beklemez. Demoda gerçek hasta kimliği veya sağlık geçmişi girilmez.
 2. **Aday olayları bul.** Örnek başlangıç parametreleri 100 metre ve 5 dakikadır. Eşikler senaryo testine aittir ve sonuçlarla birlikte kaydedilir. Yalnızca açık olaylar adaydır. Zaman karşılaştırması olayın son bildiriminin kayıt zamanına göre yapılır. Olay türü ve konum kesinliği operatöre bağlam sağlar. Eksik konumda çağrı kaydı korunur ve operatör incelemesi devam eder.
 3. **Kararı operatöre bırak.** Operatör çağrıyı açık olaya bağlayabilir, yeni olay açabilir veya incelemede tutabilir. Aynı kişi tekrar bildirim yaparsa yeni bilgi eklenebilir. Sonradan yanlış bağlantı saptanırsa ilişki düzeltilir, önceki karar ve gerekçe geçmişte tutulur. Yakınlık tek başına asılsız ihbar, düşük öncelik veya çağrı reddi gerekçesi olamaz.
 4. **Atamayı ve rotayı değerlendir.** Sorgu müsait ambulans adaylarını listeler. Kuş uçuşu yakınlığı bir ön eleme ölçütüdür. Operatör seçimi sonrası yalnızca seçilen ambulans ve olaya ait, doğru yönde bağlanan aday rotalar karşılaştırılır. Senaryo anındaki kapanmalar uygulanır. Kapanma durumu bilinmeyen rota doğrulama gerektirir. Açık aday yoksa bu sonuç açıkça gösterilir.
@@ -49,7 +50,7 @@ Kullanıcı ekranında simülasyon etiketi, **Acil Bildirim Gönder** düğmesi 
 
 | Varlık | İşlev ve ilişki |
 | --- | --- |
-| Çağrı | Bildirim zamanı, bildirilen olay noktası ve konum kesinliği. Değerlendirme öncesinde olay bağlantısı boş olabilir. |
+| Çağrı | Bildirim zamanı, olay noktası, konum kesinliği, isteğe bağlı yardım istenen kişi seçeneği ve kısa açıklama. Değerlendirme öncesinde olay bağlantısı boş olabilir. |
 | Olay | Olay noktası, türü, açılış zamanı ve durumu. Bir olaya birden fazla çağrı bağlanabilir. |
 | Çağrı Kararı | Çağrının bağlanma, ayrılma veya yeni olay açma geçmişi. Her karar örnek operatör kimliği, zaman ve gerekçeyle saklanır. |
 | Ambulans | Senaryodaki konum, konum zamanı ve müsaitlik durumu. |
@@ -65,9 +66,9 @@ Yabancı anahtarlar, zorunlu alanlar ve durum kısıtları şemada tanımlanır.
 
 ## 6. Veri hazırlama ve CBS yöntemi
 
-1. **Veri envanteri oluştur.** Her katman için kaynak, tarih, koordinat sistemi, geometri türü, yapay olup olmadığı ve yeniden paylaşım koşulunu kaydet. Beytepe poligonu mevcutsa ve kullanım koşulları uygunsa çalışma sınırı katmanı olarak ekle. Koşullar doğrulanamazsa GitHub demosunda kendi oluşturduğumuz yaklaşık sınır ve yapay yol ağı kullanılır. Ders için belirli katmanların zorunlu olup olmadığı gerektiğinde öğretim elemanıyla netleştirilir.
+1. **Veri envanteri oluştur.** Her katman için kaynak, tarih, koordinat sistemi, geometri türü, yapay olup olmadığı ve yeniden paylaşım koşulunu kaydet. Seçilen pilot alanın paylaşım koşulları uygun sınır katmanını ekle. Koşullar doğrulanamazsa GitHub demosunda kendi oluşturduğumuz yaklaşık sınır ve yapay yol ağı kullanılır. Ders için belirli katmanların zorunlu olup olmadığı gerektiğinde öğretim elemanıyla netleştirilir.
 2. **GeoPackage hazırla.** Nokta, çizgi ve alan katmanlarını tek dosyada tut. Shapefile ile karşılaştırmada çoklu katman depolamayı, alan adı ve türlerindeki esnekliği, dosya bütünlüğünü ve birlikte çalışabilirliği ele al. Katmanları QGIS DB Manager üzerinden PostGIS'e aktar.
-3. **Geometriyi doğrula.** Verinin kaynak koordinat sistemini kontrol et. Mesafeleri metre birimli ortak bir projeksiyonda hesapla. WGS 84 UTM 36N (EPSG:32636) örnek çalışma projeksiyonudur. Dönüşüm ve birim kontrolünü bilinen örnek noktalarla doğrula. Ölçülen yakınlığı haritada kuş uçuşu mesafe olarak etiketle.
+3. **Geometriyi doğrula.** Verinin kaynak koordinat sistemini kontrol et. Mesafeleri metre birimli ortak bir projeksiyonda hesapla. Çalışma projeksiyonu pilot alan seçildiğinde belirlenir. Dönüşüm ve birim kontrolünü bilinen örnek noktalarla doğrula. Ölçülen yakınlığı haritada kuş uçuşu mesafe olarak etiketle.
 4. **Yapay kayıtları üret.** Sabit tohumla yeniden üretilebilen örnekler ve elle hazırlanan sınır durumları kullan. PDF puanlama tablosuna göre hedef tablo başına en az 200 satırdır. Yapay senaryolar ilişkileri ve bütünlük kurallarını koruyacak şekilde üretilecektir. Gerçek yol ağına ilişkin kaynak ve örnek senaryo kayıtları belgelenir. Senaryo testleri için bazı çağrılar bir olaya bağlı, bazıları incelemede ve bazıları yaklaşık konumlu olur. Veriler gerçek kişilerden veya gerçek çağrı geçmişinden türetilmez.
 5. **İncelemeyi yeniden çalıştırılabilir tut.** Şema, veri üretimi, mekânsal sorgular ve özet sonuçlar sürümlenir. Veri kaynağı, eşikler, senaryo zamanı ve beklenen sonuç raporda kayıt altına alınır. Kamuya açık repo için yalnızca paylaşılabilir örnek verileri ve proje belgelerini kullan.
 
@@ -132,6 +133,7 @@ Demo üç çağrıyla başlar. İlk iki bildirim spor salonundaki aynı olaya ai
 | Gereksinim | Kabul ölçütü |
 | --- | --- |
 | G2-01 · Tek tuşla dijital bildirim | Sunucu kaydı onayladığında alındı mesajı görünür. Aynı gönderim kimliğiyle yeniden deneme ikinci kayıt oluşturmaz. |
+| G2-06 · Gönderim sonrası ek bilgi | Form atlanabilir. Onaylanan bildirime eklenen açıklama veya konum aynı kimlikle operatöre ulaşır. Kayıt sayısı artmaz. |
 | G2-02 · Operatör değerlendirmesi | Konum eksik olsa bile bildirim kuyruğa düşer. Aday eşleşme tavsiye olarak gösterilir ve kullanıcı bilgisi üzerinden ret uygulanmaz. |
 | G2-03 · Olay ve karar geçmişi | Operatör mevcut olaya bağlayabilir, yeni olay açabilir veya bağı ayırabilir. Karar geçmişi ve çağrı kaydı korunur. |
 | G2-04 · Görevlendirme ve rota | Aktif görev çakışması engellenir. Rotaya ilişkin sorgular atama bağlamında çalışır. Açık rota kalmadığında sonuç açıkça gösterilir. |

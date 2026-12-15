@@ -1,12 +1,14 @@
 # Ambulans yönlendirme prototipi tasarım taslağı
 
-Çalışma alanı Beytepe Kampüsü ve yakın çevresidir. Taslak, çağrı operatörünün ve görevlendirilen ambulans ekibinin aynı olayı kendi ekranlarında nasıl takip edeceğini gösterir.
+Pilot çalışma alanı daha sonra belirlenecek. Taslak, çağrı operatörünün ve görevlendirilen ambulans ekibinin aynı olayı kendi ekranlarında nasıl takip edeceğini gösterir.
 
 > Bu belge ekran maketini ve örnek akışı gösterir. Güncel kapsam, veri modeli ve kabul ölçütleri için [README](README.md) geçerlidir.
 
 ## Bildirim gönderen kullanıcı ekranı
 
 Kullanıcı **Acil Bildirim Gönder** düğmesine dokunur. Dijital bildirim operatör kuyruğuna düşer. Ekran, sunucu onayıyla “Bildirim alındı” gösterir. Bağlantı sorunu olduğunda aynı gönderim güvenle yeniden denenebilir. Konum yoksa bildirim kaydedilir ve operatöre konum eksik olarak gösterilir.
+
+**Bildirim alındı** mesajından sonra “Kimin için?” (Kendim için / Başka biri için / Belirtemiyorum), “Ne oldu?” ve olay konumu alanları isteğe bağlı olarak gösterilir. Kullanıcı **Ek bilgiyi gönder** veya **Geç** seçeneğini kullanabilir. Ek bilgiler aynı bildirimde görünür ve operatörün ilk bildirimi incelemesini bekletmez. Örnek açıklama: “Spor salonu girişinde biri yere düştü.” Gerçek kimlik veya sağlık geçmişi alanı bulunmaz.
 
 ## Operatör ekranı
 

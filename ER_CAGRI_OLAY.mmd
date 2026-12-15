@@ -32,14 +32,16 @@ erDiagram
         bigint cagri_id PK
         uuid gonderim_id UK "Yeniden denemede ayni deger"
         timestamptz bildirim_zamani
-        geometry bildirilen_konum "Nokta EPSG:32636, bos olabilir"
+        text yardim_istenen_kisi "Kendisi, baskasi veya belirsiz, bos olabilir"
+        text kisa_aciklama "Opsiyonel, ayni bildirim kaydinda"
+        geometry bildirilen_konum "Nokta, bos olabilir"
         text konum_kesinligi "Kesin, yaklasik veya bilinmiyor"
         bigint guncel_olay_id FK "Inceleme sirasinda bos olabilir"
     }
 
     OLAY {
         bigint olay_id PK
-        geometry olay_konumu "Nokta EPSG:32636, bos olabilir"
+        geometry olay_konumu "Nokta, bos olabilir"
         text olay_turu
         timestamptz acilis_zamani
         text durum "Acik veya kapali"
@@ -59,7 +61,7 @@ erDiagram
     AMBULANS {
         bigint ambulans_id PK
         text ekip_kodu UK
-        geometry mevcut_konum "Nokta EPSG:32636"
+        geometry mevcut_konum "Nokta"
         timestamptz konum_zamani
         text musaitlik_durumu "Musait, gorevde veya bakimda"
     }
@@ -74,7 +76,7 @@ erDiagram
 
     YOL_KESIMI {
         bigint kesim_id PK
-        geometry kesim_geometrisi "Cizgi EPSG:32636"
+        geometry kesim_geometrisi "Cizgi"
         bigint baslangic_dugum_id
         bigint bitis_dugum_id
         text gecis_yonu "Cift_yon, ileri veya geri"
