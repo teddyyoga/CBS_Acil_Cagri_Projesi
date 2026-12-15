@@ -20,7 +20,7 @@ Proje, acil sağlık hizmetine erişimi destekleyen bir iş akışını inceleme
 ## 2. Çalışma alanı ve proje sınırları
 
 - **Çalışma alanı:** Beytepe Kampüsü ve yakın çevresi. Kampüs sınırı, kamusal girişler, örnek yol kesimleri, aday rotalar ve yapay olay noktaları modellenir.
-- **Temel teslim:** GeoPackage katmanları, QGIS DB Manager ile PostGIS aktarımı, ilişkisel model, diyagramlar, en az 200 yapay kayıt, en az beş sorgu ve örnek sonuç haritaları. Ekran taslağı akışı anlatır.
+- **Temel teslim:** GeoPackage katmanları, QGIS DB Manager ile PostGIS aktarımı, ilişkisel model, diyagramlar, tablo başına en az 200 satır hedefi, en az beş sorgu ve örnek sonuç haritaları. Ekran taslağı akışı anlatır.
 - **Rota modeli:** Küçük bir ağda hazırlanmış bağlantılı aday güzergâhlar karşılaştırılır. Süreler senaryo girdisidir. Tüm ağ için en hızlı rotayı bulma iddiası kapsam dışıdır.
 - **Vaka kartı:** Özgün ekip hazırlığı fikrini göstermek için kısa, isteğe bağlı bir ekran. Kartta yapay bir vaka kodu, operatörün örnek notu, kayıt zamanı ve ekipçe onaylanabilir genel hazırlık listesi bulunabilir.
 - **Uygulama sınırı:** 112 ve e-Nabız bağlantısı, gerçek konum takibi, telefon görüşmesi ve ses kaydı, tam sağlık geçmişi, tahlil sonuçları, canlı trafik, çağrı sahibinin puanlanması, otomatik ekip atama, teşhis ve tedavi önerileri kapsam dışıdır.
@@ -68,7 +68,7 @@ Yabancı anahtarlar, zorunlu alanlar ve durum kısıtları şemada tanımlanır.
 1. **Veri envanteri oluştur.** Her katman için kaynak, tarih, koordinat sistemi, geometri türü, yapay olup olmadığı ve yeniden paylaşım koşulunu kaydet. Beytepe poligonu mevcutsa ve kullanım koşulları uygunsa çalışma sınırı katmanı olarak ekle. Koşullar doğrulanamazsa GitHub demosunda kendi oluşturduğumuz yaklaşık sınır ve yapay yol ağı kullanılır. Ders için belirli katmanların zorunlu olup olmadığı gerektiğinde öğretim elemanıyla netleştirilir.
 2. **GeoPackage hazırla.** Nokta, çizgi ve alan katmanlarını tek dosyada tut. Shapefile ile karşılaştırmada çoklu katman depolamayı, alan adı ve türlerindeki esnekliği, dosya bütünlüğünü ve birlikte çalışabilirliği ele al. Katmanları QGIS DB Manager üzerinden PostGIS'e aktar.
 3. **Geometriyi doğrula.** Verinin kaynak koordinat sistemini kontrol et. Mesafeleri metre birimli ortak bir projeksiyonda hesapla. WGS 84 UTM 36N (EPSG:32636) örnek çalışma projeksiyonudur. Dönüşüm ve birim kontrolünü bilinen örnek noktalarla doğrula. Ölçülen yakınlığı haritada kuş uçuşu mesafe olarak etiketle.
-4. **Yapay kayıtları üret.** Sabit tohumla yeniden üretilebilen örnekler ve elle hazırlanan sınır durumları kullan. Hedef dağılım: 125 çağrı, 55 olay, 6 ambulans ve 24 yol kesimi ile **210 temel kayıt**. Karar, atama, kapanma ve rota kayıtları ayrıca eklenir. Senaryo testleri için bazı çağrılar bir olaya bağlı, bazıları incelemede ve bazıları yaklaşık konumlu olur. Veriler gerçek kişilerden veya gerçek çağrı geçmişinden türetilmez.
+4. **Yapay kayıtları üret.** Sabit tohumla yeniden üretilebilen örnekler ve elle hazırlanan sınır durumları kullan. PDF puanlama tablosuna göre hedef tablo başına en az 200 satırdır. Yapay senaryolar ilişkileri ve bütünlük kurallarını koruyacak şekilde üretilecektir. Gerçek yol ağına ilişkin kaynak ve örnek senaryo kayıtları belgelenir. Senaryo testleri için bazı çağrılar bir olaya bağlı, bazıları incelemede ve bazıları yaklaşık konumlu olur. Veriler gerçek kişilerden veya gerçek çağrı geçmişinden türetilmez.
 5. **İncelemeyi yeniden çalıştırılabilir tut.** Şema, veri üretimi, mekânsal sorgular ve özet sonuçlar sürümlenir. Veri kaynağı, eşikler, senaryo zamanı ve beklenen sonuç raporda kayıt altına alınır. Kamuya açık repo için yalnızca paylaşılabilir örnek verileri ve proje belgelerini kullan.
 
 ## 7. PostGIS sorguları ve değerlendirme
@@ -122,7 +122,24 @@ Demo üç çağrıyla başlar. İlk iki bildirim spor salonundaki aynı olaya ai
 | --- | --- |
 | 8 Aralık | GitHub deposu erişilebilir. Problem, BM amacı, çalışma alanı, paydaşlar, etik-hukuki değerlendirme ve gereksinimler README'de yer alır. |
 | 15 Aralık | ER diyagramı ve üç ek diyagram tamamlanır. Ek diyagramlar kullanım senaryosu, sıralama ve durum makinesidir. |
-| 22 Aralık | GeoPackage–Shapefile karşılaştırması, PostGIS aktarımı, en az 200 yapay kayıt ve en az beş sorgunun örnek sonuçları hazır olur. |
+| 22 Aralık | GeoPackage–Shapefile karşılaştırması, PostGIS aktarımı, tablo başına en az 200 satır hedefi ve en az beş sorgunun örnek sonuçları hazır olur. |
 | 27 Aralık 23.59 | En fazla 10 sayfalık rapor, proje bağlantısıyla birlikte Hadi'ye yüklenir. |
 
 [Ekran yerleşimi ve örnek akış taslağı](TASARIM_TASLAGI.md)
+
+## 15 Aralık teslimi · Gereksinimler II ve diyagramlar
+
+| Gereksinim | Kabul ölçütü |
+| --- | --- |
+| G2-01 · Tek tuşla dijital bildirim | Sunucu kaydı onayladığında alındı mesajı görünür. Aynı gönderim kimliğiyle yeniden deneme ikinci kayıt oluşturmaz. |
+| G2-02 · Operatör değerlendirmesi | Konum eksik olsa bile bildirim kuyruğa düşer. Aday eşleşme tavsiye olarak gösterilir ve kullanıcı bilgisi üzerinden ret uygulanmaz. |
+| G2-03 · Olay ve karar geçmişi | Operatör mevcut olaya bağlayabilir, yeni olay açabilir veya bağı ayırabilir. Karar geçmişi ve çağrı kaydı korunur. |
+| G2-04 · Görevlendirme ve rota | Aktif görev çakışması engellenir. Rotaya ilişkin sorgular atama bağlamında çalışır. Açık rota kalmadığında sonuç açıkça gösterilir. |
+| G2-05 · Ekip erişimi | Görev ayrıntılarına aktif ataması olan ekip erişebilir. İsteğe bağlı yapay vaka kartı, eşleşme doğrulandığında açılır. |
+
+- [ER diyagramı · 11 varlık](ER_CAGRI_OLAY.mmd)
+- [Kullanım senaryosu · üç aktör](USE_CASE_ACIL_CAGRI.mmd)
+- [Sıralama · bildirimden rota sorgusuna](SEQUENCE_CAGRI_ROTA.mmd)
+- [Durum makinesi · dijital bildirimin yaşam döngüsü](STATE_MACHINE_DURUMLAR.mmd)
+
+PDF değerlendirmesi için gerçek bir yol veri seti rota senaryosuna entegre edilecek. İlgili bir Scopus makalesi ve tasarıma etkisi belgelenecek. BM Amaç 3 bağlantısı, seçilecek resmî göstergenin ölçümüne katkı ve simülasyonun sınırlarıyla açıklanacak.

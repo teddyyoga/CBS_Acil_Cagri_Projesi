@@ -1,15 +1,25 @@
+---
+title: Dijital Bildirimin Yaşam Döngüsü
+config:
+  theme: base
+  themeVariables:
+    fontFamily: 'Segoe UI, Arial, sans-serif'
+    primaryColor: '#E7F5F3'
+    primaryTextColor: '#12354A'
+    primaryBorderColor: '#287D77'
+    lineColor: '#486581'
+    secondaryColor: '#EEF3F8'
+    tertiaryColor: '#F8FAFC'
+---
 stateDiagram-v2
-    [*] --> Beklemede : Bildirim alindi (gonderim_id kaydedildi)
-    Beklemede --> Bagli : Operator mevcut olaya bagladi
-    Beklemede --> YeniOlayActi : Operator yeni olay acti ve bagladi
-    Beklemede --> Incelemede : Konum eksik / belirsiz veya kararsiz
-
-    Incelemede --> Bagli : Operator olaya bagladi
-    Incelemede --> YeniOlayActi : Operator yeni olay acti
-
-    Bagli --> Ayrilmis : Operator yanlis eslesmeyi ayirdi
-    Ayrilmis --> Bagli : Operator baska olaya bagladi
-    Ayrilmis --> YeniOlayActi : Operator yeni olay acti
-
-    Bagli --> [*] : Olay kapandi
-    YeniOlayActi --> [*] : Olay kapandi
+    state "İncelemede" as Incelemede
+    state "Olaya bağlı" as Bagli
+    state "Kapalı" as Kapali
+    [*] --> Incelemede : Dijital bildirim kaydedildi
+    Incelemede --> Incelemede : Konum eksik veya karar bekleniyor
+    Incelemede --> Bagli : Operatör mevcut olaya bağladı
+    Incelemede --> Bagli : Operatör yeni olay açtı ve bağladı
+    Bagli --> Incelemede : Operatör yanlış bağlantıyı ayırdı
+    Bagli --> Bagli : Operatör bağlantıyı düzeltti
+    Bagli --> Kapali : Bağlı olay kapatıldı
+    Kapali --> [*]

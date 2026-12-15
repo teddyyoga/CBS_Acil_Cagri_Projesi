@@ -1,18 +1,31 @@
+---
+title: Sistem Aktörleri ve Kullanım Senaryoları
+config:
+  theme: base
+  themeVariables:
+    fontFamily: 'Segoe UI, Arial, sans-serif'
+    primaryColor: '#E7F5F3'
+    primaryTextColor: '#12354A'
+    primaryBorderColor: '#287D77'
+    lineColor: '#486581'
+    secondaryColor: '#EEF3F8'
+    tertiaryColor: '#F8FAFC'
+---
 flowchart LR
-    U["Bildirim Gonderen Kullanici"]
-    O["Cagri Operatoru"]
-    E["Gorevlendirilen Ekip"]
+    U["Bildirim gönderen kullanıcı"]
+    O["Çağrı operatörü"]
+    E["Görevlendirilen ekip"]
 
-    subgraph SYS["Beytepe Acil Cagri ve Rota Simulasyon Sistemi"]
-        UC1(["Acil Bildirim Gonder"])
-        UC2(["Gonderim Durumunu Gor / Tekrar Dene"])
-        UC3(["Yakindaki Acik Olaylari Listele"])
-        UC4(["Cagriyi Olaya Bagla / Yeni Olay Ac / Ayir"])
-        UC5(["Olaya Ek Bilgi Kaydet"])
-        UC6(["Musait Ambulans ve Aday Rotalari Degerlendir"])
-        UC7(["Ambulans Gorevlendir"])
-        UC8(["Olay Konumu, Rota ve Kapanmalari Gor"])
-        UC9(["Yapay Vaka Kartini Goruntule ve Hazirligi Isaretle"])
+    subgraph SYS["Beytepe Acil Çağrı ve Rota Simülasyonu"]
+        UC1(["Acil bildirim gönder"])
+        UC2(["Gönderim durumunu gör / tekrar dene"])
+        UC3(["Yakındaki açık olayları listele"])
+        UC4(["Çağrıyı olaya bağla / yeni olay aç / ayır"])
+        UC5(["Olaya ek bilgi kaydet"])
+        UC6(["Müsait ambulansları ve aday rotaları değerlendir"])
+        UC7(["Ambulans görevlendir"])
+        UC8(["Olay konumunu, rotayı ve kapanmaları gör"])
+        UC9(["Yapay vaka kartını gör ve hazırlığı işaretle"])
     end
 
     U --> UC1
@@ -27,6 +40,9 @@ flowchart LR
     E --> UC8
     E --> UC9
 
-    UC4 -. "«include»" .-> UC3
-    UC7 -. "«include»" .-> UC6
     UC9 -. "«extend»" .-> UC8
+    classDef actor fill:#12354A,stroke:#12354A,color:#FFFFFF,stroke-width:1.5px
+    classDef action fill:#E7F5F3,stroke:#287D77,color:#12354A,stroke-width:1.25px
+    class U,O,E actor
+    class UC1,UC2,UC3,UC4,UC5,UC6,UC7,UC8,UC9 action
+    style SYS fill:#F8FAFC,stroke:#94A3B8,color:#12354A

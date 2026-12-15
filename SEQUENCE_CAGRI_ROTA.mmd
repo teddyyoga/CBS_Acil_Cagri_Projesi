@@ -1,23 +1,47 @@
+---
+title: Dijital Bildirimden Ambulans Rotasına
+config:
+  theme: base
+  themeVariables:
+    fontFamily: 'Segoe UI, Arial, sans-serif'
+    primaryColor: '#E7F5F3'
+    primaryTextColor: '#12354A'
+    primaryBorderColor: '#287D77'
+    lineColor: '#486581'
+    secondaryColor: '#EEF3F8'
+    tertiaryColor: '#F8FAFC'
+---
 sequenceDiagram
-    autonumber
-    actor K as Bildirim Gonderen Kullanici
-    participant APP as Uygulama
-    participant DB as PostGIS Veritabani
-    actor OP as Cagri Operatoru
-    actor EK as Gorevlendirilen Ekip
+    actor K as Bildirim gönderen
+    participant A as Uygulama ve operatör paneli
+    participant DB as PostGIS
+    actor O as Operatör
+    actor E as Görevlendirilen ekip
 
-    K->>APP: Acil Bildirim Gonder (gonderim_id, konum, zaman)
-    APP->>DB: Cagriya kayit ekle / gonderim_id kontrol et
-    DB-->>APP: Kayit onayi
-    APP-->>K: "Bildirim alindi"
+    K->>A: Acil Bildirim Gönder
+    A->>DB: Gönderim kimliğiyle kaydet veya mevcut kaydı getir
+    alt Kayıt onaylandı
+        DB-->>A: Bildirim kimliği
+        A-->>K: Bildirim alındı
+    else Onay alınamadı
+        A-->>K: Gönderim doğrulanamadı, aynı kimlikle yeniden dene
+    end
 
-    OP->>DB: Yeni cagri icin yakin acik olaylari sorgula (S1)
-    DB-->>OP: Mesafe, zaman farki ve konum kesinligi listesi
-    OP->>DB: Cagriyi olaya bagla veya yeni olay ac (CAGRI + CAGRI_KARARI)
+    O->>A: Bildirimi incele
+    opt Olay konumu mevcut
+        A->>DB: Yakın açık olayları sorgula (S1)
+        DB-->>A: Adaylar, mesafe ve zaman farkı
+    end
+    O->>A: Mevcut olaya bağla veya yeni olay aç
+    A->>DB: Olay bağlantısı ve karar geçmişini birlikte kaydet
 
-    OP->>DB: Musait ambulanslari ve aday rotalari kontrol et (S3, S4, S5)
-    DB-->>OP: Kapanmadan etkilenmeyen acik rotalar ve tahmini sureler
-    OP->>DB: Ambulans gorevlendirmesi olustur (GOREVLENDIRME)
-
-    EK->>DB: Aktif gorevlendirme, rota ve vaka karti yetkisini dogrula
-    DB-->>EK: Olay, uygun rota ve dogrulanmis vaka ozeti (ERISIM_KAYDI)
+    O->>A: Müsait ambulansları getir (S3)
+    A->>DB: Ambulans adaylarını sorgula
+    DB-->>A: Aday ambulanslar
+    O->>A: Ambulans seç ve görevlendir
+    A->>DB: Müsaitliği tekrar kontrol et ve atamayı kaydet
+    A->>DB: Atamaya bağlı aday rotaları ve kapanmaları sorgula (S4, S5)
+    DB-->>A: Kullanılabilir rotalar veya açık aday yok
+    E->>A: Görev, rota ve varsa vaka kartını aç
+    A->>DB: Aktif atamayı ve kart erişim koşullarını doğrula
+    A-->>E: Yetkili görev bilgileri ve doğrulandıysa yapay vaka kartı

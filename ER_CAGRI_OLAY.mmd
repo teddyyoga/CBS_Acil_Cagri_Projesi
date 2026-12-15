@@ -1,19 +1,32 @@
+---
+title: Varlık–İlişki Modeli
+config:
+  theme: base
+  themeVariables:
+    fontFamily: 'Segoe UI, Arial, sans-serif'
+    primaryColor: '#E7F5F3'
+    primaryTextColor: '#12354A'
+    primaryBorderColor: '#287D77'
+    lineColor: '#486581'
+    secondaryColor: '#EEF3F8'
+    tertiaryColor: '#F8FAFC'
+---
 erDiagram
-    OLAY o|..o{ CAGRI : "guncel_bag"
-    CAGRI ||..o{ CAGRI_KARARI : "karar_gecmisi"
-    OLAY o|..o{ CAGRI_KARARI : "onceki_olay"
-    OLAY o|..o{ CAGRI_KARARI : "yeni_olay"
+    OLAY o|..o{ CAGRI : "güncel bağ"
+    CAGRI ||..o{ CAGRI_KARARI : "karar geçmişi"
+    OLAY o|..o{ CAGRI_KARARI : "önceki olay"
+    OLAY o|..o{ CAGRI_KARARI : "yeni olay"
 
-    OLAY ||..o{ GOREVLENDIRME : "olay_atamasi"
-    AMBULANS ||..o{ GOREVLENDIRME : "ambulans_atamasi"
-    GOREVLENDIRME ||..o{ ADAY_ROTA : "aday_rotalar"
+    OLAY ||..o{ GOREVLENDIRME : "olay ataması"
+    AMBULANS ||..o{ GOREVLENDIRME : "ambulans ataması"
+    GOREVLENDIRME ||..o{ ADAY_ROTA : "aday rotalar"
 
-    YOL_KESIMI ||..o{ YOL_KAPANMASI : "kapanma_kayitlari"
-    ADAY_ROTA ||..|{ ROTA_KESIMI : "rota_adimlari"
-    YOL_KESIMI ||..o{ ROTA_KESIMI : "kullanilan_kesim"
+    YOL_KESIMI ||..o{ YOL_KAPANMASI : "kapanma kayıtları"
+    ADAY_ROTA ||..|{ ROTA_KESIMI : "rota adımları"
+    YOL_KESIMI ||..o{ ROTA_KESIMI : "kullanılan kesim"
 
-    OLAY ||..o| VAKA_OZETI : "vaka_ozeti"
-    VAKA_OZETI ||..o{ ERISIM_KAYDI : "erisim_loglari"
+    OLAY ||..o| VAKA_OZETI : "vaka özeti"
+    VAKA_OZETI ||..o{ ERISIM_KAYDI : "erişim kayıtları"
 
     CAGRI {
         bigint cagri_id PK
@@ -82,7 +95,7 @@ erDiagram
         bigint gorevlendirme_id FK
         text rota_adi
         numeric toplam_ornek_sure_sn
-        text uygunluk_durumu "Uygun, kapali_kesim veya dogrulama_gerekli"
+        text uygunluk_durumu "Sorgu sonucu, senaryo zamanina gore hesaplanir"
     }
 
     ROTA_KESIMI {
@@ -95,7 +108,7 @@ erDiagram
 
     VAKA_OZETI {
         bigint vaka_id PK
-        bigint olay_id FK
+        bigint olay_id FK, UK
         text yapay_vaka_kodu UK
         text operator_notu
         text hazirlik_listesi
