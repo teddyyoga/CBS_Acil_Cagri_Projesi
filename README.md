@@ -4,6 +4,8 @@ GMT 352 Coğrafi Bilgi Sistemleri final projesi · Tasarım ve uygulama planı
 
 > Eğitim simülasyonu. Çağrılar, ambulanslar, süreler ve vaka bilgileri yapaydır. Proje yalnızca uygulama içi, yapay olay bildirimleri alır. Tasarım kararları ve kabul ölçütleri aşağıda tanımlanmıştır. Uygulama ve sorgu sonuçları geliştirildikçe ayrıca raporlanacaktır.
 
+[Üç ekran maketi ve tasarım gerekçeleri](TASARIM_TASLAGI.md) · [Dört diyagramın görsel rehberi](DIYAGRAMLAR.md)
+
 ## 1. Problem, amaç ve başarı tanımı
 
 Kullanıcı uygulamadaki **Acil Bildirim Gönder** düğmesine bir kez dokunarak operatör paneline dijital bildirim iletir. Buradaki çağrı, uygulama üzerinden oluşturulan bildirim kaydıdır. Aynı olayı birden fazla kişi bildirebilir. Birbirine yakın iki bildirim aynı olaya ait olabileceği gibi farklı acil durumları da anlatabilir. Ayrıca bir yol kapanması, ekibin kullanabileceği güzergâhları değiştirebilir.
@@ -15,7 +17,7 @@ Bu proje iki soruyu inceler:
 
 Başarı, yapay test durumlarında çağrı kayıtlarının korunması, operatör kararlarının izlenebilmesi ve kapalı kesim kullanan rotaların uygun seçenekler arasına girmemesiyle ölçülür. Sonuçlar test verisi üzerindeki davranışı gösterir. Gerçek müdahale sürelerine ilişkin sonuç çıkarmak için ayrı bir saha değerlendirmesi gerekir.
 
-Proje, acil sağlık hizmetine erişimi destekleyen bir iş akışını incelemesi bakımından **BM Sürdürülebilir Kalkınma Amacı 3 – Sağlık ve Kaliteli Yaşam** ile ilişkilidir.
+Proje **BM Amaç 3 – Sağlık ve Kaliteli Yaşam** ile ilişkilidir. **3.8.1 Temel sağlık hizmetlerinin kapsanması**, birden fazla hizmet göstergesinden oluşan resmî bir ölçüttür. Bu proje, bir pilot alanda belirli örnek rota süresi içinde erişilebilen yapay olayların oranı ve kapalı yol nedeniyle erişilemeyen örneklerin sayısı gibi yerel erişim ölçüleri üretmeyi planlar. Bunlar planlamaya katkı sağlayabilecek proje ölçüleridir. Resmî göstergeyi veya gerçek sağlık hizmeti kapsamını hesaplamak için gerekli nüfus ve hizmet verileri bu tasarımın kapsamında yer almaz. [BM 3.8.1 gösterge tanımı](https://unstats.un.org/sdgs/metadata/files/Metadata-03-08-01.pdf)
 
 ## 2. Çalışma alanı ve proje sınırları
 
@@ -35,23 +37,23 @@ Proje, acil sağlık hizmetine erişimi destekleyen bir iş akışını inceleme
 | Eğitmen veya demo izleyicisi | Yalnızca örnek haritaları, yapay verileri ve proje belgelerini inceler. |
 | Veri hazırlayan proje ekibi | Yapay kayıt üretir, veri kaynaklarını ve izinleri belgelendirir, testleri çalıştırır. |
 
-Kullanıcı ekranında simülasyon etiketi, **Acil Bildirim Gönder** düğmesi ve gönderim durumu bulunur. Operatör ekranında çağrı listesi, harita ve eşleşme paneli bulunur. Olası eşleşme, mesafe ve zaman farkıyla açıklanır. Ekip ekranında olay noktası, rota seçenekleri, yaklaşım yönü ve varsa vaka kartı bulunur. Belirsizlikler metinle de gösterilir. Renk tek başına anlam taşımaz. Ekran maketinde gösterilen rol ayrımı, çalışan bir uygulamaya dönüşürse veri erişimi katmanında da uygulanır.
+Kullanıcı ekranında simülasyon etiketi, **Acil Bildirim Gönder** düğmesi ve gönderim durumu bulunur. İlk onaydan sonra kullanıcı açıklama ve konum ekleyebilir veya formu geçebilir. Operatör ekranında çağrı listesi, harita ve eşleşme paneli bulunur. Olası eşleşme, mesafe ve zaman farkıyla açıklanır. Ekip ekranında olay noktası, rota seçenekleri, yaklaşım yönü ve varsa vaka kartı bulunur. Belirsizlikler metinle de gösterilir. Renk tek başına anlam taşımaz. Ekran maketinde gösterilen rol ayrımı, çalışan bir uygulamaya dönüşürse veri erişimi katmanında da uygulanır.
 
 ## 4. İş akışı ve karar kuralları
 
 1. **Uygulamadan tek tuşla bildir.** Düğmeye dokunulduğunda uygulama bir gönderim kimliği üretir. Sistem kayıt zamanını ekler ve bildirimi operatörün kuyruğuna alır. Demo önceden hazırlanmış konumları kullanır. Bildirenin cihaz konumu olay konumundan farklı olabilir. Olay konumu bilinmiyorsa bildirim yine kaydedilir ve konum eksik olarak işaretlenir. Uygulama sunucu onayından sonra “Bildirim alındı” gösterir. Bağlantı kesilirse gönderimin doğrulanamadığını belirtir ve aynı kimlikle yeniden denemeye izin verir.
-   - **İsteğe bağlı ek bilgi.** Sunucu onayından sonra “Kimin için?” (Kendim için / Başka biri için / Belirtemiyorum) ve “Ne oldu?” alanları açılır. Kullanıcı kısa bir açıklama veya olay konumu ekleyebilir ya da ekranı geçebilir. Ek bilgi aynı bildirim kimliğine kaydedilir ve operatöre gösterilir. İlk bildirim ve operatör incelemesi bu alanları beklemez. Demoda gerçek hasta kimliği veya sağlık geçmişi girilmez.
-2. **Aday olayları bul.** Örnek başlangıç parametreleri 100 metre ve 5 dakikadır. Eşikler senaryo testine aittir ve sonuçlarla birlikte kaydedilir. Yalnızca açık olaylar adaydır. Zaman karşılaştırması olayın son bildiriminin kayıt zamanına göre yapılır. Olay türü ve konum kesinliği operatöre bağlam sağlar. Eksik konumda çağrı kaydı korunur ve operatör incelemesi devam eder.
+   - **İsteğe bağlı ek bilgi.** Sunucu onayından sonra “Kimin için?” (Kendim için / Başka biri için / Belirtemiyorum) ve “Ne oldu?” alanları açılır. Kullanıcı kısa bir açıklama veya olay konumu ekleyebilir ya da ekranı geçebilir. İlk bildirim ve operatör incelemesi bu alanları beklemez. Yalnızca bildirimin sahibi olan oturum, açık durumdaki kendi bildirimini güncelleyebilir. Ek bilgi kaydı ayrı onaylanır, aynı bildirimde zaman ve kullanıcı beyanı etiketiyle operatöre görünür. Onay alınamazsa ilk kayıt korunur. Olay kapandığında ek bilgi düzenlemesi kapanır. Demoda gerçek hasta kimliği veya sağlık geçmişi girilmez. “Bildirim alındı” ilk kaydın onayıdır. Ekip durumunu ayrıca operatör belirler.
+2. **Aday olayları bul.** Örnek başlangıç parametreleri 100 metre ve 5 dakikadır. Eşikler senaryo testine aittir ve sonuçlarla birlikte kaydedilir. Yalnızca açık olaylar adaydır. Zaman karşılaştırması olayın son bildiriminin kayıt zamanına göre yapılır. Olay türü ve konum kesinliği operatöre bağlam sağlar. Eksik konumda çağrı kaydı korunur ve operatör incelemesi devam eder. Sonradan konum eklenirse operatör aday aramasını yenileyebilir. Kullanıcının bildirdiği konum, doğrulanmış olay konumunu, mevcut bağlantıyı veya atamayı otomatik değiştirmez.
 3. **Kararı operatöre bırak.** Operatör çağrıyı açık olaya bağlayabilir, yeni olay açabilir veya incelemede tutabilir. Aynı kişi tekrar bildirim yaparsa yeni bilgi eklenebilir. Sonradan yanlış bağlantı saptanırsa ilişki düzeltilir, önceki karar ve gerekçe geçmişte tutulur. Yakınlık tek başına asılsız ihbar, düşük öncelik veya çağrı reddi gerekçesi olamaz.
 4. **Atamayı ve rotayı değerlendir.** Sorgu müsait ambulans adaylarını listeler. Kuş uçuşu yakınlığı bir ön eleme ölçütüdür. Operatör seçimi sonrası yalnızca seçilen ambulans ve olaya ait, doğru yönde bağlanan aday rotalar karşılaştırılır. Senaryo anındaki kapanmalar uygulanır. Kapanma durumu bilinmeyen rota doğrulama gerektirir. Açık aday yoksa bu sonuç açıkça gösterilir.
-5. **Ekip bilgilerini göster.** Vaka kartı yalnızca aktif atamaya bağlı ve örnek hasta eşleşmesi doğrulanmışsa açılır. Bildiren kişi hasta olarak varsayılmaz. Kartın bulunmaması çağrı ve rota akışını durdurmaz. Kart görüntüleme ve atama değişiklikleri kayda alınır.
+5. **Ekip bilgilerini göster.** Ekip, operatörün görev için paylaştığı kısa olay özetini görür. Vaka kartı yalnızca aktif atamaya bağlı ve örnek hasta eşleşmesi doğrulanmışsa açılır. Bildiren kişi hasta olarak varsayılmaz. Kartın bulunmaması çağrı ve rota akışını durdurmaz. Kart görüntüleme ve atama değişiklikleri kayda alınır.
 
 ## 5. Veri modeli ve bütünlük
 
 | Varlık | İşlev ve ilişki |
 | --- | --- |
-| Çağrı | Bildirim zamanı, olay noktası, konum kesinliği, isteğe bağlı yardım istenen kişi seçeneği ve kısa açıklama. Değerlendirme öncesinde olay bağlantısı boş olabilir. |
-| Olay | Olay noktası, türü, açılış zamanı ve durumu. Bir olaya birden fazla çağrı bağlanabilir. |
+| Çağrı | Benzersiz gönderim kimliği, örnek sahip oturumu, bildirim zamanı, bildirilen olay noktası, konum kesinliği, isteğe bağlı kişi seçeneği, açıklama ve ek bilgi zamanı. Değerlendirme öncesinde olay bağlantısı boş olabilir. |
+| Olay | Operatörce doğrulanan olay noktası, türü, açılış zamanı, durumu ve ekiple paylaşılabilecek kısa olay özeti. Bir olaya birden fazla çağrı bağlanabilir. |
 | Çağrı Kararı | Çağrının bağlanma, ayrılma veya yeni olay açma geçmişi. Her karar örnek operatör kimliği, zaman ve gerekçeyle saklanır. |
 | Ambulans | Senaryodaki konum, konum zamanı ve müsaitlik durumu. |
 | Görevlendirme | Olay, ambulans ve atama durumu. Bir ambulansın aynı anda birden fazla aktif ataması oluşması engellenir. |
@@ -62,11 +64,11 @@ Kullanıcı ekranında simülasyon etiketi, **Acil Bildirim Gönder** düğmesi 
 | Vaka Özeti | Olaya bağlı isteğe bağlı yapay vaka kartı. |
 | Erişim Kaydı | Vaka kartı görüntüleme girişiminin rolü, zamanı ve sonucu. Sağlık içeriği burada tekrarlanmaz. |
 
-Yabancı anahtarlar, zorunlu alanlar ve durum kısıtları şemada tanımlanır. Bir çağrının en fazla bir güncel olay bağlantısı olur ve gönderim kimliği benzersizdir. Bağlantı değişikliği ile karar kaydı tek işlemde yazılır. Aynı gönderim kimliğiyle yapılan yeniden deneme mevcut kaydı döndürür. Kullanıcının bilinçli olarak başlattığı yeni bildirim yeni bir kimlik alır. Ayrı kişilerce yapılan farklı bildirimlerin her biri korunur. Yol kesimi süreleri pozitif olmalı ve rota kesimleri birbirine bağlanmalıdır. Eksik veya eski konum, kapanma ve müsaitlik bilgisinin etkisi örneklerde ayrıca gösterilir.
+Yabancı anahtarlar, zorunlu alanlar ve durum kısıtları şemada tanımlanır. Bir çağrının en fazla bir güncel olay bağlantısı olur ve gönderim kimliği benzersizdir. Bağlantı değişikliği ile karar kaydı tek işlemde yazılır. Aynı oturumdan aynı gönderim kimliğiyle yapılan ilk gönderim tekrarı mevcut kaydı döndürür. Gönderim kimliği tek başına düzenleme yetkisi sağlamaz. Ek bilgi güncellemesi sahiplik ve açık durum kontrollerinden sonra mevcut kayda yazılır. Alan boşluğu ile açıkça “Belirtemiyorum” seçilmesi ayrı saklanır. Kullanıcının bilinçli olarak başlattığı yeni bildirim yeni bir kimlik alır. Ayrı kişilerce yapılan farklı bildirimlerin her biri korunur. Yol kesimi süreleri pozitif olmalı ve rota kesimleri birbirine bağlanmalıdır. Eksik veya eski konum, kapanma ve müsaitlik bilgisinin etkisi örneklerde ayrıca gösterilir.
 
 ## 6. Veri hazırlama ve CBS yöntemi
 
-1. **Veri envanteri oluştur.** Her katman için kaynak, tarih, koordinat sistemi, geometri türü, yapay olup olmadığı ve yeniden paylaşım koşulunu kaydet. Seçilen pilot alanın paylaşım koşulları uygun sınır katmanını ekle. Koşullar doğrulanamazsa GitHub demosunda kendi oluşturduğumuz yaklaşık sınır ve yapay yol ağı kullanılır. Ders için belirli katmanların zorunlu olup olmadığı gerektiğinde öğretim elemanıyla netleştirilir.
+1. **Veri envanteri oluştur.** Her katman için kaynak, tarih, koordinat sistemi, geometri türü, yapay olup olmadığı ve yeniden paylaşım koşulunu kaydet. Seçilen pilot alanın paylaşım koşulları uygun sınır katmanını ekle. Koşullar doğrulanamazsa demo maketindeki şematik sınır kullanılabilir. Gerçek veri şartı için kaynağı ve kullanım koşulları doğrulanmış bir yol katmanı rota analizine dahil edilir. Ders için belirli katmanların zorunlu olup olmadığı gerektiğinde öğretim elemanıyla netleştirilir.
 2. **GeoPackage hazırla.** Nokta, çizgi ve alan katmanlarını tek dosyada tut. Shapefile ile karşılaştırmada çoklu katman depolamayı, alan adı ve türlerindeki esnekliği, dosya bütünlüğünü ve birlikte çalışabilirliği ele al. Katmanları QGIS DB Manager üzerinden PostGIS'e aktar.
 3. **Geometriyi doğrula.** Verinin kaynak koordinat sistemini kontrol et. Mesafeleri metre birimli ortak bir projeksiyonda hesapla. Çalışma projeksiyonu pilot alan seçildiğinde belirlenir. Dönüşüm ve birim kontrolünü bilinen örnek noktalarla doğrula. Ölçülen yakınlığı haritada kuş uçuşu mesafe olarak etiketle.
 4. **Yapay kayıtları üret.** Sabit tohumla yeniden üretilebilen örnekler ve elle hazırlanan sınır durumları kullan. PDF puanlama tablosuna göre hedef tablo başına en az 200 satırdır. Yapay senaryolar ilişkileri ve bütünlük kurallarını koruyacak şekilde üretilecektir. Gerçek yol ağına ilişkin kaynak ve örnek senaryo kayıtları belgelenir. Senaryo testleri için bazı çağrılar bir olaya bağlı, bazıları incelemede ve bazıları yaklaşık konumlu olur. Veriler gerçek kişilerden veya gerçek çağrı geçmişinden türetilmez.
@@ -76,8 +78,8 @@ Yabancı anahtarlar, zorunlu alanlar ve durum kısıtları şemada tanımlanır.
 
 | Sorgu | Çıktı ve değerlendirme |
 | --- | --- |
-| S1 · Aday olaylar | Yeni çağrıya zaman ve mesafe bakımından yakın açık olaylar; her adayın uzaklığı, zaman farkı ve konum kesinliği. |
-| S2 · Olayın bildirimleri | Olayla ilişkili çağrılar ve son kararlar; ek bilgi ve bağlantı düzeltmelerinin izlenmesi. |
+| S1 · Aday olaylar | Bildirilen konumu olan çağrıya yakın açık olaylar. Uzaklık, zaman farkı ve konum kesinliği birlikte gösterilir. Konum sonradan gelirse sorgu yeniden çalıştırılabilir. |
+| S2 · Olayın bildirimleri | Olayla ilişkili çağrılar, son karar, güncel ek bilgi ve güncellenme zamanı. Özet, görevle ilgili minimum alanlarla sınırlıdır. |
 | S3 · Ambulans adayları | Müsait örnek ambulansların olay noktasına mesafe sırası ve konum verisinin zamanı. |
 | S4 · Kapanmadan etkilenen rotalar | Senaryo anında kapalı olan veya durumu belirsiz kesimleri kullanan adaylar ve nedenleri. |
 | S5 · Kullanılabilir rotalar | Geçerli ve açık adayların tahmini süre sırası; hiçbir açık aday yoksa açıklamalı sonuç. |
@@ -88,6 +90,10 @@ Sonuçlar için beklenen/elde edilen karşılaştırması hazırlanır. Bilinen 
 
 | Risk | Önlem ve geçme koşulu |
 | --- | --- |
+| Onay kaybı ya da tekrar dokunma | Aynı gönderim kimliğiyle yeniden deneme sonrası yalnızca bir bildirim oluşmalı. Sunucu onayı yokken arayüz gönderimi doğrulanmış göstermemeli. |
+| Bilgi girilmeden ekranın kapanması | İlk bildirim kuyrukta incelenebilmeli. Ek bilgi boşluğu kendiliğinden öncelik veya eşleşme kararı üretmemeli. |
+| Ek bilgi geç geldi veya kaydetme onaylanmadı | Başarılı ek bilgi aynı kaydı güncellemeli. Başarısız güncelleme ilk kaydı etkilememeli. Konum gelirse adaylar yeniden sorgulanabilmeli; bağlantı ve görevlendirme operatör kararına bağlı kalmalı. |
+| Başkasına ait ya da kapanmış kayda ek bilgi girilmesi | Güncelleme reddedilmeli ve çağrı kaydı değişmemeli. Vaka kartı doğrulaması ayrıca kontrol edilmeli. |
 | Yakın iki olayın karışması veya bir olayın kaçırılması | Eşleşme açıklanır ve operatör kararı gerekir. İki yakın ama ayrı olay testi farklı olay kayıtlarıyla tamamlanır. Eşik dışındaki benzer bildirim elle incelenebilir. |
 | Yeni bildirimin kötüye kullanım sayılması | Bildirim sıklığına dayalı kota, kişi puanı ve otomatik engel uygulanmaz. Durum değişikliği bildirimi yeni çağrı kaydı olarak korunur ve açık olaya eklenebilir. |
 | Hatalı, eksik veya teyitsiz konum | Konum kesinliği ve zaman görünür. Eksik konumda operatör incelemesi sürer, yanlış kesinlikte bir nokta gösterilmez. |
@@ -105,9 +111,11 @@ Sonuçlar için beklenen/elde edilen karşılaştırması hazırlanır. Bilinen 
 
 Model, baştan yapay oluşturulan çağrı ve vaka bilgileriyle çalışır. Gerçek hasta isimleri, telefon numaraları, kimlik bilgileri, kişiyle ilişkili konumlar, sağlık kayıtları, ekran görüntüleri ve erişim anahtarları GitHub'a yüklenmez. Herkese açık haritalarda işaretlenen olaylar yapay olay olarak belirtilir. Harita ve veri katmanlarının atıf, lisans ve yeniden dağıtım koşulları veri envanterinde yer alır.
 
+Serbest metin ve hassas konum, isim yazılmasa bile bir kişiyi dolaylı tanımlayabilir. Demo verisi, haritalar ve maketler yapay örneklerle hazırlanır. Git geçmişine gerçek metin, özel konum veya hasta bilgisi eklenmez. Kart erişim kaydı olay açıklamasını veya sağlık içeriğini kopyalamaz. Operatör, kullanıcı beyanını doğrulanmış bilgi ve ekiple paylaşılan görev özetinden ayrı görür. Formu atlamak bildirim gönderimini, erişilebilirliği veya incelemeyi engellemez.
+
 ### Gerçek sistem düşünülürse
 
-Sağlık verileri 6698 sayılı Kanun'un 6. maddesi kapsamında özel nitelikli kişisel veridir. Gerçek bir uygulamada kurumun işleme şartını, işlemenin amacını, kapsamını ve yetki sınırlarını belirlemesi gerekir. 4. maddedeki amaçla bağlantılı, sınırlı ve ölçülü işleme ile amaç için gerekli süre kadar saklama ilkeleri veri tasarımına yön verir. Sağlık verisine erişim ayrıca hizmetin bağlamı ve Kişisel Sağlık Verileri Hakkında Yönetmelik açısından değerlendirilir. Acil durum, prototip varsayımı olarak bütün sağlık geçmişine erişim yetkisi vermez.
+Sağlık verileri 6698 sayılı Kanun'un 6. maddesi kapsamında özel nitelikli kişisel veridir. Gerçek bir uygulamada kurumun işleme şartını, işlemenin amacını, kapsamını ve yetki sınırlarını belirlemesi gerekir. 4. maddedeki amaçla bağlantılı, sınırlı ve ölçülü işleme ile amaç için gerekli süre kadar saklama ilkeleri veri tasarımına yön verir. Sağlık verisine erişim ayrıca hizmetin bağlamı ve Kişisel Sağlık Verileri Hakkında Yönetmelik açısından değerlendirilir. İsteğe bağlı formu doldurmak veya “Başka biri için” seçmek, üçüncü kişinin gerçek sağlık verisini işleme yetkisi oluşturmaz. Gerçek bir uygulamada kurum, erişim kapsamını olay ve görevle sınırlayan koşulları ayrıca belirler.
 
 Gerçek uygulamaya geçiş için yetkili kurum değerlendirmesi, rol bazlı ve olayla sınırlı erişim, erişim kayıtlarının denetimi, güncel bilgi doğrulaması, saklama ve silme planı, güvenlik önlemleri, olay müdahale süreci ve üçüncü taraf veya yurt dışı aktarımı varsa bunun ayrıca hukuki değerlendirmesi gerekir. Eğitim tasarımı bu konuları gereksinim olarak belgeler. Gerçek kurum entegrasyonu ve mevzuata uygunluk onayı ayrı çalışmalardır.
 
@@ -117,7 +125,7 @@ Gerçek uygulamaya geçiş için yetkili kurum değerlendirmesi, rol bazlı ve o
 
 ## 10. Demo ve teslim planı
 
-Demo üç çağrıyla başlar. İlk iki bildirim spor salonundaki aynı olaya aittir. Üçüncü çağrı yakın konumdaki farklı bir olayı bildirir. Operatör kararları sistemde görünür. Yol kapanması ilk rotayı eler ve açık alternatif haritada gösterilir. Atanan ekip kısa, yapay vaka kartını açabilir. İkinci bir denemede bütün rotalar kapatılarak boş sonuç gösterilir.
+Demo üç çağrıyla başlar. İkinci bildirimin sahibi ilk kayıt onayından sonra örnek açıklama ekler. Operatör mevcut satırın güncellendiğini görür. İlk iki bildirim spor salonundaki aynı olaya aittir. Üçüncü çağrı yakın konumdaki farklı bir olayı bildirir. Operatör kararları sistemde görünür. Yol kapanması ilk rotayı eler ve açık alternatif haritada gösterilir. Atanan ekip kısa, yapay vaka kartını açabilir. İkinci bir denemede bütün rotalar kapatılarak boş sonuç gösterilir.
 
 | Tarih | Teslim ve kontrol |
 | --- | --- |
@@ -126,7 +134,7 @@ Demo üç çağrıyla başlar. İlk iki bildirim spor salonundaki aynı olaya ai
 | 22 Aralık | GeoPackage–Shapefile karşılaştırması, PostGIS aktarımı, tablo başına en az 200 satır hedefi ve en az beş sorgunun örnek sonuçları hazır olur. |
 | 27 Aralık 23.59 | En fazla 10 sayfalık rapor, proje bağlantısıyla birlikte Hadi'ye yüklenir. |
 
-[Ekran yerleşimi ve örnek akış taslağı](TASARIM_TASLAGI.md)
+[Ekran taslağı ve üç maket](TASARIM_TASLAGI.md) · [Dört diyagram](DIYAGRAMLAR.md)
 
 ## 15 Aralık teslimi · Gereksinimler II ve diyagramlar
 
@@ -139,9 +147,17 @@ Demo üç çağrıyla başlar. İlk iki bildirim spor salonundaki aynı olaya ai
 | G2-04 · Görevlendirme ve rota | Aktif görev çakışması engellenir. Rotaya ilişkin sorgular atama bağlamında çalışır. Açık rota kalmadığında sonuç açıkça gösterilir. |
 | G2-05 · Ekip erişimi | Görev ayrıntılarına aktif ataması olan ekip erişebilir. İsteğe bağlı yapay vaka kartı, eşleşme doğrulandığında açılır. |
 
-- [ER diyagramı · 11 varlık](ER_CAGRI_OLAY.mmd)
-- [Kullanım senaryosu · üç aktör](USE_CASE_ACIL_CAGRI.mmd)
-- [Sıralama · bildirimden rota sorgusuna](SEQUENCE_CAGRI_ROTA.mmd)
-- [Durum makinesi · dijital bildirimin yaşam döngüsü](STATE_MACHINE_DURUMLAR.mmd)
+## PDF değerlendirmesi ve kalan işler
 
-PDF değerlendirmesi için gerçek bir yol veri seti rota senaryosuna entegre edilecek. İlgili bir Scopus makalesi ve tasarıma etkisi belgelenecek. BM Amaç 3 bağlantısı, seçilecek resmî göstergenin ölçümüne katkı ve simülasyonun sınırlarıyla açıklanacak.
+| PDF ölçütü | Tasarımda karşılığı ve uygulama kanıtı |
+| --- | --- |
+| Problem, Amaç 3 ve göstergeye katkı | Bölüm 1’de kapsam ve yerel erişim ölçüleri tanımlandı. Pilot veriyle elde edilen değerler sonuç raporuna eklenecek. |
+| İlgili Scopus makalesi ve tasarıma etkisi | Aşağıdaki aday makale ve tasarım bağlantısı belgelendi. Makale kaydı Scopus üzerinden ayrıca doğrulanacak. |
+| Mini-dünya, aktörler ve kullanım | Pilot sınırı henüz seçilmedi. Roller, kararlar ve yetki sınırları README ile ekran taslağında tanımlandı. |
+| ER ve üç ek tasarım diyagramı | ER’de 11 varlık var. Kullanım senaryosu, sıralama ve durum makinesi [diyagram rehberinde](DIYAGRAMLAR.md). |
+| Gerçek veri entegrasyonu | Paylaşım koşulları doğrulanmış bir pilot yol katmanı seçilecek ve aday rota sorgularında kullanılacak. Bildirimler, konum senaryoları ve vaka kartları yapay kalacak. |
+| Veri miktarı | PDF görev açıklamasında en az 200 yapay kayıt, puanlama tablosunda tablo başına en az 200 satır yer alıyor. Üretim planı iki ölçütü de izler. Uygulamada tablo bazlı sayımlar ve yabancı anahtar kontrolleri raporlanacak. |
+| Beş sorgu ve ilk bulgular | S1–S5 ve beklenen davranışlar tanımlandı. PostGIS çıktıları ve örnek haritalar uygulama aşamasında eklenecek. |
+| Final raporu | En fazla 10 sayfa; veri kaynağı, tasarım, test sonuçları, sınırlamalar ve repo bağlantısı raporda yer alacak. |
+
+**Literatür adayı.** *Generating a spatial coverage plan for the emergency medical service on a regional scale* çalışması, ambulans hareketlerinden elde edilen GPS verisini yol ağı nitelikleriyle birleştirerek seyahat süresini modelledi. Buradan aldığımız tasarım kararı, kuş uçuşu yakınlığı yalnızca ambulans adaylarını sıralamak için kullanmak ve rota karşılaştırmasını yol kesimleri, kapanmalar ve ayrı senaryo süreleriyle yapmak. Çalışmanın tahmin yöntemi öğrenci prototipinde uygulanmayacak. [Makale](https://www.sciencedirect.com/science/article/pii/S0966692320309662)

@@ -1,127 +1,97 @@
 ---
-title: Varlık–İlişki Modeli
 config:
   theme: base
+  fontFamily: 'Segoe UI, Arial, sans-serif'
   themeVariables:
     fontFamily: 'Segoe UI, Arial, sans-serif'
-    primaryColor: '#E7F5F3'
-    primaryTextColor: '#12354A'
-    primaryBorderColor: '#287D77'
-    lineColor: '#486581'
-    secondaryColor: '#EEF3F8'
-    tertiaryColor: '#F8FAFC'
+    fontSize: '17px'
+    primaryColor: '#E6F4F1'
+    primaryTextColor: '#12283D'
+    primaryBorderColor: '#287C75'
+    lineColor: '#486577'
+    tertiaryColor: '#F4F7FA'
 ---
 erDiagram
-    OLAY o|..o{ CAGRI : "güncel bağ"
+    direction TB
+    OLAY o|..o{ CAGRI : "güncel bağlantı"
     CAGRI ||..o{ CAGRI_KARARI : "karar geçmişi"
-    OLAY o|..o{ CAGRI_KARARI : "önceki olay"
-    OLAY o|..o{ CAGRI_KARARI : "yeni olay"
+    OLAY o|..o{ CAGRI_KARARI : "önceki ve yeni olay"
+    OLAY ||..o{ GOREVLENDIRME : "ekip ataması"
+    AMBULANS ||..o{ GOREVLENDIRME : "atanan araç"
+    GOREVLENDIRME ||..o{ ADAY_ROTA : "rota seçenekleri"
+    ADAY_ROTA ||..|{ ROTA_KESIMI : "sıralı adımlar"
+    YOL_KESIMI ||..o{ ROTA_KESIMI : "kullanılan yol"
+    YOL_KESIMI ||..o{ YOL_KAPANMASI : "kapanma aralığı"
+    OLAY ||..o| VAKA_OZETI : "yapay vaka kartı"
+    VAKA_OZETI ||..o{ ERISIM_KAYDI : "erişim geçmişi"
 
-    OLAY ||..o{ GOREVLENDIRME : "olay ataması"
-    AMBULANS ||..o{ GOREVLENDIRME : "ambulans ataması"
-    GOREVLENDIRME ||..o{ ADAY_ROTA : "aday rotalar"
-
-    YOL_KESIMI ||..o{ YOL_KAPANMASI : "kapanma kayıtları"
-    ADAY_ROTA ||..|{ ROTA_KESIMI : "rota adımları"
-    YOL_KESIMI ||..o{ ROTA_KESIMI : "kullanılan kesim"
-
-    OLAY ||..o| VAKA_OZETI : "vaka özeti"
-    VAKA_OZETI ||..o{ ERISIM_KAYDI : "erişim kayıtları"
-
-    CAGRI {
+    CAGRI["Bildirim"] {
         bigint cagri_id PK
-        uuid gonderim_id UK "Yeniden denemede ayni deger"
-        timestamptz bildirim_zamani
-        text yardim_istenen_kisi "Kendisi, baskasi veya belirsiz, bos olabilir"
-        text kisa_aciklama "Opsiyonel, ayni bildirim kaydinda"
-        geometry bildirilen_konum "Nokta, bos olabilir"
-        text konum_kesinligi "Kesin, yaklasik veya bilinmiyor"
-        bigint guncel_olay_id FK "Inceleme sirasinda bos olabilir"
+        uuid gonderim_id UK
+        text sahibi_oturum_kodu
+        datetime bildirim_zamani
+        point bildirilen_konum
+        text konum_kesinligi
+        text kimin_icin "İsteğe bağlı"
+        text kisa_aciklama "İsteğe bağlı"
+        datetime ek_bilgi_zamani
+        bigint guncel_olay_id FK
     }
-
-    OLAY {
+    OLAY["Olay"] {
         bigint olay_id PK
-        geometry olay_konumu "Nokta, bos olabilir"
-        text olay_turu
-        timestamptz acilis_zamani
-        text durum "Acik veya kapali"
+        point dogrulanan_konum
+        text durum
     }
-
-    CAGRI_KARARI {
+    CAGRI_KARARI["Operatör Kararı"] {
         bigint karar_id PK
         bigint cagri_id FK
-        bigint onceki_olay_id FK "Ilk kararda bos olabilir"
-        bigint yeni_olay_id FK "Cagri ayrildiginda bos olabilir"
-        text karar_turu "Bagla, yeni olay ac veya ayir"
-        text operator_kodu "Yapay kullanici kodu"
-        timestamptz karar_zamani
+        bigint onceki_olay_id FK
+        bigint yeni_olay_id FK
+        datetime karar_zamani
         text gerekce
     }
-
-    AMBULANS {
+    AMBULANS["Ambulans"] {
         bigint ambulans_id PK
-        text ekip_kodu UK
-        geometry mevcut_konum "Nokta"
-        timestamptz konum_zamani
-        text musaitlik_durumu "Musait, gorevde veya bakimda"
+        point mevcut_konum
+        text musaitlik
     }
-
-    GOREVLENDIRME {
+    GOREVLENDIRME["Görevlendirme"] {
         bigint gorevlendirme_id PK
         bigint olay_id FK
         bigint ambulans_id FK
-        timestamptz atama_zamani
-        text durum "Aktif, tamamlandi veya iptal"
+        text durum
     }
-
-    YOL_KESIMI {
-        bigint kesim_id PK
-        geometry kesim_geometrisi "Cizgi"
-        bigint baslangic_dugum_id
-        bigint bitis_dugum_id
-        text gecis_yonu "Cift_yon, ileri veya geri"
-        numeric ornek_sure_sn "Pozitif deger"
-    }
-
-    YOL_KAPANMASI {
-        bigint kapanma_id PK
-        bigint kesim_id FK
-        timestamptz baslangic_zamani
-        timestamptz bitis_zamani "Baslangic dahil, bitis haric"
-        text kapanma_durumu "Kapali veya belirsiz"
-        text aciklama
-    }
-
-    ADAY_ROTA {
+    ADAY_ROTA["Aday Rota"] {
         bigint rota_id PK
         bigint gorevlendirme_id FK
-        text rota_adi
-        numeric toplam_ornek_sure_sn
-        text uygunluk_durumu "Sorgu sonucu, senaryo zamanina gore hesaplanir"
     }
-
-    ROTA_KESIMI {
+    ROTA_KESIMI["Rota Adımı"] {
         bigint rota_kesim_id PK
         bigint rota_id FK
         bigint kesim_id FK
         int sira_no
-        text yon "Ileri veya geri"
+        text gecis_yonu
     }
-
-    VAKA_OZETI {
+    YOL_KESIMI["Yol Kesimi"] {
+        bigint kesim_id PK
+        linestring geometri
+        numeric ornek_sure_sn
+    }
+    YOL_KAPANMASI["Yol Kapanması"] {
+        bigint kapanma_id PK
+        bigint kesim_id FK
+        datetime baslangic
+        datetime bitis
+    }
+    VAKA_OZETI["Yapay Vaka Kartı"] {
         bigint vaka_id PK
         bigint olay_id FK, UK
         text yapay_vaka_kodu UK
-        text operator_notu
-        text hazirlik_listesi
-        timestamptz olusturma_zamani
+        datetime eslesme_dogrulama_zamani
     }
-
-    ERISIM_KAYDI {
+    ERISIM_KAYDI["Kart Erişim Kaydı"] {
         bigint erisim_id PK
         bigint vaka_id FK
-        text erisen_rol "Gorevlendirilen_ekip veya yetkisiz"
-        text ekip_kodu
-        timestamptz erisim_zamani
-        text sonuc "Izin_verildi veya reddedildi"
+        datetime erisim_zamani
+        text sonuc
     }

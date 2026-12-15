@@ -1,52 +1,58 @@
 ---
-title: Dijital Bildirimden Ambulans Rotasına
 config:
   theme: base
+  fontFamily: 'Segoe UI, Arial, sans-serif'
   themeVariables:
     fontFamily: 'Segoe UI, Arial, sans-serif'
-    primaryColor: '#E7F5F3'
-    primaryTextColor: '#12354A'
-    primaryBorderColor: '#287D77'
-    lineColor: '#486581'
-    secondaryColor: '#EEF3F8'
-    tertiaryColor: '#F8FAFC'
+    fontSize: '17px'
+    primaryColor: '#E6F4F1'
+    primaryTextColor: '#12283D'
+    primaryBorderColor: '#287C75'
+    lineColor: '#486577'
+    tertiaryColor: '#F4F7FA'
 ---
 sequenceDiagram
-    actor K as Bildirim gönderen
-    participant A as Uygulama ve operatör paneli
-    participant DB as PostGIS
+    autonumber
+    actor K as Bildiren
+    participant S as Uygulama
+    participant V as PostGIS
     actor O as Operatör
-    actor E as Görevlendirilen ekip
+    actor E as Ekip
 
-    K->>A: Acil Bildirim Gönder
-    A->>DB: Gönderim kimliğiyle kaydet veya mevcut kaydı getir
-    alt Kayıt onaylandı
-        DB-->>A: Bildirim kimliği
-        A-->>K: Bildirim alındı
+    rect rgb(230,244,241)
+    Note over K,O: İlk bildirim operatör kuyruğuna alınır
+    K->>S: Acil Bildirim Gönder
+    S->>V: Gönderim kimliğiyle kaydı oluştur veya bul
+    alt İlk kayıt doğrulandı
+        V-->>S: Bildirim numarası
+        S-->>K: Bildirim alındı
+        S-->>O: İncelenecek bildirim
     else Onay alınamadı
-        A-->>K: Gönderim doğrulanamadı, aynı kimlikle yeniden dene
+        S-->>K: Onay yok, aynı gönderimi yeniden dene
+        Note over K,V: Ek bilgi ekranı için ilk kayıt onayı beklenir
+    end
     end
 
-    O->>A: Bildirimi incele
-    opt Kullanıcı kayıt onayından sonra bilgi ekler
-        K->>A: Kimin için, kısa açıklama veya olay konumu
-        A->>DB: Aynı bildirim kimliğine ek bilgiyi kaydet
-        A-->>O: Mevcut bildirimin ek bilgisi
+    Note over K,O: Onaylı kaydın ek bilgisi ve operatör incelemesi birbirinden bağımsızdır
+    par İsteğe bağlı ek bilgi
+        opt Kullanıcı açıklama veya olay konumu ekler
+            K->>S: Onaylı bildirime bilgi ekle
+            S->>V: Sahipliği ve açık durumu doğrula, aynı kaydı güncelle
+            alt Güncelleme kaydedildi
+                V-->>S: Güncelleme onayı
+                S-->>K: Ek bilgi kaydedildi
+                S-->>O: Mevcut bildirimin ek bilgisi
+            else Güncelleme onaylanmadı
+                S-->>K: Ek bilgi onaylanmadı, ilk kayıt korunuyor
+            end
+        end
+    and Operatör değerlendirmesi
+        O->>S: Bildirimi incele ve mevcut ya da yeni olaya bağla
+        S->>V: Bağlantı ve karar geçmişini birlikte kaydet
     end
-    opt Olay konumu mevcut
-        A->>DB: Yakın açık olayları sorgula (S1)
-        DB-->>A: Adaylar, mesafe ve zaman farkı
-    end
-    O->>A: Mevcut olaya bağla veya yeni olay aç
-    A->>DB: Olay bağlantısı ve karar geçmişini birlikte kaydet
 
-    O->>A: Müsait ambulansları getir (S3)
-    A->>DB: Ambulans adaylarını sorgula
-    DB-->>A: Aday ambulanslar
-    O->>A: Ambulans seç ve görevlendir
-    A->>DB: Müsaitliği tekrar kontrol et ve atamayı kaydet
-    A->>DB: Atamaya bağlı aday rotaları ve kapanmaları sorgula (S4, S5)
-    DB-->>A: Kullanılabilir rotalar veya açık aday yok
-    E->>A: Görev, rota ve varsa vaka kartını aç
-    A->>DB: Aktif atamayı ve kart erişim koşullarını doğrula
-    A-->>E: Yetkili görev bilgileri ve doğrulandıysa yapay vaka kartı
+    O->>S: Müsait ambulansı seç ve ata
+    S->>V: Aktif atama ile rota seçeneklerini sorgula
+    V-->>S: Kullanılabilir rotalar veya açık aday yok
+    E->>S: Aktif görevi ve varsa yapay vaka kartını aç
+    S-->>E: Rota durumu ve yetki doğrulanırsa vaka kartı

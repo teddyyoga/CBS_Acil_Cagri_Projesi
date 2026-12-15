@@ -1,50 +1,38 @@
 ---
-title: Sistem Aktörleri ve Kullanım Senaryoları
 config:
   theme: base
+  fontFamily: 'Segoe UI, Arial, sans-serif'
   themeVariables:
     fontFamily: 'Segoe UI, Arial, sans-serif'
-    primaryColor: '#E7F5F3'
-    primaryTextColor: '#12354A'
-    primaryBorderColor: '#287D77'
-    lineColor: '#486581'
-    secondaryColor: '#EEF3F8'
-    tertiaryColor: '#F8FAFC'
+    fontSize: '17px'
+    primaryColor: '#E6F4F1'
+    primaryTextColor: '#12283D'
+    primaryBorderColor: '#287C75'
+    lineColor: '#486577'
+    tertiaryColor: '#F4F7FA'
 ---
 flowchart LR
-    U["Bildirim gönderen kullanıcı"]
-    O["Çağrı operatörü"]
+    U["Bildiren kullanıcı"]
+    O["Operatör"]
     E["Görevlendirilen ekip"]
-
-    subgraph SYS["Acil Çağrı ve Rota Simülasyonu"]
-        UC1(["Acil bildirim gönder"])
-        UC2(["Gönderim durumunu gör / tekrar dene"])
-        UC3(["Yakındaki açık olayları listele"])
-        UC4(["Çağrıyı olaya bağla / yeni olay aç / ayır"])
-        UC5(["Olaya ek bilgi kaydet"])
-        UC6(["Müsait ambulansları ve aday rotaları değerlendir"])
-        UC7(["Ambulans görevlendir"])
-        UC8(["Olay konumunu, rotayı ve kapanmaları gör"])
-        UC10(["Onaylanan bildirime isteğe bağlı bilgi veya konum ekle"])
-        UC9(["Yapay vaka kartını gör ve hazırlığı işaretle"])
+    subgraph S["Acil bildirim ve rota simülasyonu"]
+        direction TB
+        subgraph B["Bildirim"]
+            B1(["Tek tuşla bildir ve sonucu gör"])
+            B2(["İsteğe bağlı açıklama veya konum ekle"])
+        end
+        subgraph D["Operatör değerlendirmesi"]
+            D1(["Bildirimi ve ek bilgiyi incele"])
+            D2(["Aday eşleşmeyi gör, bağla veya ayrı olay aç"])
+            D3(["Ambulans ata ve aday rotaları karşılaştır"])
+        end
+        subgraph G["Ekip görevi"]
+            G1(["Olay konumunu ve rota durumunu gör"])
+            G2(["Doğrulanmış yapay vaka kartını gör"])
+        end
     end
-
-    U --> UC1
-    U --> UC2
-    U --> UC10
-
-    O --> UC3
-    O --> UC4
-    O --> UC5
-    O --> UC6
-    O --> UC7
-
-    E --> UC8
-    E --> UC9
-
-    UC9 -. "«extend»" .-> UC8
-    classDef actor fill:#12354A,stroke:#12354A,color:#FFFFFF,stroke-width:1.5px
-    classDef action fill:#E7F5F3,stroke:#287D77,color:#12354A,stroke-width:1.25px
-    class U,O,E actor
-    class UC1,UC2,UC3,UC4,UC5,UC6,UC7,UC8,UC9,UC10 action
-    style SYS fill:#F8FAFC,stroke:#94A3B8,color:#12354A
+    U --- B1 & B2
+    O --- D1 & D2 & D3
+    E --- G1 & G2
+    classDef role fill:#123549,stroke:#123549,color:#fff
+    class U,O,E role

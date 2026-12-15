@@ -1,27 +1,31 @@
 ---
-title: Dijital Bildirimin Yaşam Döngüsü
 config:
   theme: base
+  fontFamily: 'Segoe UI, Arial, sans-serif'
   themeVariables:
     fontFamily: 'Segoe UI, Arial, sans-serif'
-    primaryColor: '#E7F5F3'
-    primaryTextColor: '#12354A'
-    primaryBorderColor: '#287D77'
-    lineColor: '#486581'
-    secondaryColor: '#EEF3F8'
-    tertiaryColor: '#F8FAFC'
+    fontSize: '17px'
+    primaryColor: '#E6F4F1'
+    primaryTextColor: '#12283D'
+    primaryBorderColor: '#287C75'
+    lineColor: '#486577'
+    tertiaryColor: '#F4F7FA'
 ---
 stateDiagram-v2
-    state "İncelemede" as Incelemede
+    direction TB
+    state "Onay bekleniyor" as Onay
+    state "Operatör incelemesinde" as Inceleme
     state "Olaya bağlı" as Bagli
     state "Kapalı" as Kapali
-    [*] --> Incelemede : Dijital bildirim kaydedildi
-    Incelemede --> Incelemede : Konum eksik veya karar bekleniyor
-    Incelemede --> Incelemede : İsteğe bağlı ek bilgi kaydedildi
-    Bagli --> Bagli : İsteğe bağlı ek bilgi kaydedildi
-    Incelemede --> Bagli : Operatör mevcut olaya bağladı
-    Incelemede --> Bagli : Operatör yeni olay açtı ve bağladı
-    Bagli --> Incelemede : Operatör yanlış bağlantıyı ayırdı
-    Bagli --> Bagli : Operatör bağlantıyı düzeltti
-    Bagli --> Kapali : Bağlı olay kapatıldı
+
+    [*] --> Onay : Tek tuşla gönder
+
+    Onay --> Inceleme : Sunucu ilk kaydı onayladı
+
+    Inceleme --> Bagli : Operatör mevcut veya yeni olaya bağladı
+
+    Bagli --> Inceleme : Operatör yanlış bağı ayırdı
+    Bagli --> Kapali : Bağlı olay kapandı
     Kapali --> [*]
+    note right of Bagli : Ek bilgi açık durumda akışı değiştirmez
+    note right of Kapali : Ek bilgi düzenlemesi kapanır
