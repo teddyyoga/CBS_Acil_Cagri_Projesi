@@ -42,12 +42,16 @@ erDiagram
         point dogrulanan_konum
         text durum
     }
-    CAGRI_KARARI["Operatör Kararı"] {
+    CAGRI_KARARI["Talep ve Karar Geçmişi"] {
         bigint karar_id PK
         bigint cagri_id FK
         bigint onceki_olay_id FK
         bigint yeni_olay_id FK
         datetime karar_zamani
+        text islem_turu
+        text islem_rolu
+        text islem_yapan_kodu
+        text sonuc
         text gerekce
     }
     AMBULANS["Ambulans"] {

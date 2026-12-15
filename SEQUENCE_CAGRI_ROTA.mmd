@@ -51,8 +51,23 @@ sequenceDiagram
         S->>V: Bağlantı ve karar geçmişini birlikte kaydet
     end
 
+    opt Kullanıcı yanlışlıkla gönderdiğini bildirir
+        K->>S: Kendi açık bildirimi için iptal talebini onayla
+        S->>V: Aynı bildirimde bekleyen talebi kaydet veya bul
+        S-->>K: İptal talebi iletildi
+        S-->>O: Talep, bağlı bildirimler ve görev durumu
+        O->>S: Gerekçeli iptal kararı ver
+        S->>V: Kararı kaydet, yalnız gerekiyorsa bildirimi kapat
+    end
+    opt Operatör somut bir tutarsızlık görür
+        O->>S: Şüpheli bildirimi incele, gerekçe ve sonucu belirt
+        S->>V: İnceleme kararını bildirime kaydet
+    end
+
+    opt Olay için ekip görevlendirmesi gerekiyorsa
     O->>S: Müsait ambulansı seç ve ata
     S->>V: Aktif atama ile rota seçeneklerini sorgula
     V-->>S: Kullanılabilir rotalar veya açık aday yok
     E->>S: Aktif görevi ve varsa yapay vaka kartını aç
     S-->>E: Rota durumu ve yetki doğrulanırsa vaka kartı
+    end

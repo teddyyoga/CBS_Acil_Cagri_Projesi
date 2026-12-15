@@ -45,6 +45,8 @@ Kullanıcı ekranında simülasyon etiketi, **Acil Bildirim Gönder** düğmesi 
    - **İsteğe bağlı ek bilgi.** Sunucu onayından sonra “Kimin için?” (Kendim için / Başka biri için / Belirtemiyorum) ve “Ne oldu?” alanları açılır. Kullanıcı kısa bir açıklama veya olay konumu ekleyebilir ya da ekranı geçebilir. İlk bildirim ve operatör incelemesi bu alanları beklemez. Yalnızca bildirimin sahibi olan oturum, açık durumdaki kendi bildirimini güncelleyebilir. Ek bilgi kaydı ayrı onaylanır, aynı bildirimde zaman ve kullanıcı beyanı etiketiyle operatöre görünür. Onay alınamazsa ilk kayıt korunur. Olay kapandığında ek bilgi düzenlemesi kapanır. Demoda gerçek hasta kimliği veya sağlık geçmişi girilmez. “Bildirim alındı” ilk kaydın onayıdır. Ekip durumunu ayrıca operatör belirler.
 2. **Aday olayları bul.** Örnek başlangıç parametreleri 100 metre ve 5 dakikadır. Eşikler senaryo testine aittir ve sonuçlarla birlikte kaydedilir. Yalnızca açık olaylar adaydır. Zaman karşılaştırması olayın son bildiriminin kayıt zamanına göre yapılır. Olay türü ve konum kesinliği operatöre bağlam sağlar. Eksik konumda çağrı kaydı korunur ve operatör incelemesi devam eder. Sonradan konum eklenirse operatör aday aramasını yenileyebilir. Kullanıcının bildirdiği konum, doğrulanmış olay konumunu, mevcut bağlantıyı veya atamayı otomatik değiştirmez.
 3. **Kararı operatöre bırak.** Operatör çağrıyı açık olaya bağlayabilir, yeni olay açabilir veya incelemede tutabilir. Aynı kişi tekrar bildirim yaparsa yeni bilgi eklenebilir. Sonradan yanlış bağlantı saptanırsa ilişki düzeltilir, önceki karar ve gerekçe geçmişte tutulur. Yakınlık tek başına asılsız ihbar, düşük öncelik veya çağrı reddi gerekçesi olamaz.
+   - **Yanlışlıkla gönderim.** Kullanıcı, onaylanmış ve açık olan kendi bildirimi için **Yanlışlıkla gönderdim** seçeneğini onaylayabilir. Talep aynı bildirime eklenir ve operatör kuyruğunda işaretlenir. **İptal talebi iletildi** mesajı, talebin kayda alındığını bildirir. Operatör, bildirimi açık tutabilir veya gerekçesiyle kapatabilir. Aktif görevlendirme ve aynı olaya ait diğer bildirimler ayrı değerlendirilir.
+   - **Şüpheli bildirim incelemesi.** Operatör elindeki somut tutarsızlığı gerekçesiyle kayda alır. İnceleme sonucu **doğrulanamadı**, **yanlışlıkla gönderildi** veya yapay senaryoda açık kanıt varsa **kasıtlı asılsız olduğu belirlendi** olabilir. İnceleme kaydı çağrıyı kapatmaz, önceliğini düşürmez veya sonraki bildirimleri engellemez.
 4. **Atamayı ve rotayı değerlendir.** Sorgu müsait ambulans adaylarını listeler. Kuş uçuşu yakınlığı bir ön eleme ölçütüdür. Operatör seçimi sonrası yalnızca seçilen ambulans ve olaya ait, doğru yönde bağlanan aday rotalar karşılaştırılır. Senaryo anındaki kapanmalar uygulanır. Kapanma durumu bilinmeyen rota doğrulama gerektirir. Açık aday yoksa bu sonuç açıkça gösterilir.
 5. **Ekip bilgilerini göster.** Ekip, operatörün görev için paylaştığı kısa olay özetini görür. Vaka kartı yalnızca aktif atamaya bağlı ve örnek hasta eşleşmesi doğrulanmışsa açılır. Bildiren kişi hasta olarak varsayılmaz. Kartın bulunmaması çağrı ve rota akışını durdurmaz. Kart görüntüleme ve atama değişiklikleri kayda alınır.
 
@@ -54,7 +56,7 @@ Kullanıcı ekranında simülasyon etiketi, **Acil Bildirim Gönder** düğmesi 
 | --- | --- |
 | Çağrı | Benzersiz gönderim kimliği, örnek sahip oturumu, bildirim zamanı, bildirilen olay noktası, konum kesinliği, isteğe bağlı kişi seçeneği, açıklama ve ek bilgi zamanı. Değerlendirme öncesinde olay bağlantısı boş olabilir. |
 | Olay | Operatörce doğrulanan olay noktası, türü, açılış zamanı, durumu ve ekiple paylaşılabilecek kısa olay özeti. Bir olaya birden fazla çağrı bağlanabilir. |
-| Çağrı Kararı | Çağrının bağlanma, ayrılma veya yeni olay açma geçmişi. Her karar örnek operatör kimliği, zaman ve gerekçeyle saklanır. |
+| Çağrı Kararı | Bağlama, ayırma, iptal talebi, operatörün iptal kararı ve asılsız bildirim incelemesi aynı çağrının geçmişinde tutulur. Kayıt türü, işlem rolü ve örnek kimliği, zaman, gerekçe ve varsa sonuç ayrı alanlardır. Olay bağlantısı değişmediyse önceki ve yeni olay alanları boş kalabilir. |
 | Ambulans | Senaryodaki konum, konum zamanı ve müsaitlik durumu. |
 | Görevlendirme | Olay, ambulans ve atama durumu. Bir ambulansın aynı anda birden fazla aktif ataması oluşması engellenir. |
 | Yol Kesimi | Çizgi geometrisi, bağlantı uçları, geçiş yönü ve örnek süre. |
@@ -64,7 +66,7 @@ Kullanıcı ekranında simülasyon etiketi, **Acil Bildirim Gönder** düğmesi 
 | Vaka Özeti | Olaya bağlı isteğe bağlı yapay vaka kartı. |
 | Erişim Kaydı | Vaka kartı görüntüleme girişiminin rolü, zamanı ve sonucu. Sağlık içeriği burada tekrarlanmaz. |
 
-Yabancı anahtarlar, zorunlu alanlar ve durum kısıtları şemada tanımlanır. Bir çağrının en fazla bir güncel olay bağlantısı olur ve gönderim kimliği benzersizdir. Bağlantı değişikliği ile karar kaydı tek işlemde yazılır. Aynı oturumdan aynı gönderim kimliğiyle yapılan ilk gönderim tekrarı mevcut kaydı döndürür. Gönderim kimliği tek başına düzenleme yetkisi sağlamaz. Ek bilgi güncellemesi sahiplik ve açık durum kontrollerinden sonra mevcut kayda yazılır. Alan boşluğu ile açıkça “Belirtemiyorum” seçilmesi ayrı saklanır. Kullanıcının bilinçli olarak başlattığı yeni bildirim yeni bir kimlik alır. Ayrı kişilerce yapılan farklı bildirimlerin her biri korunur. Yol kesimi süreleri pozitif olmalı ve rota kesimleri birbirine bağlanmalıdır. Eksik veya eski konum, kapanma ve müsaitlik bilgisinin etkisi örneklerde ayrıca gösterilir.
+Yabancı anahtarlar, zorunlu alanlar ve durum kısıtları şemada tanımlanır. Bir çağrının en fazla bir güncel olay bağlantısı olur ve gönderim kimliği benzersizdir. Bağlantı değişikliği ile karar kaydı tek işlemde yazılır. Aynı oturumdan aynı gönderim kimliğiyle yapılan ilk gönderim tekrarı mevcut kaydı döndürür. Gönderim kimliği tek başına düzenleme yetkisi sağlamaz. Ek bilgi güncellemesi sahiplik ve açık durum kontrollerinden sonra mevcut kayda yazılır. Alan boşluğu ile açıkça “Belirtemiyorum” seçilmesi ayrı saklanır. Kullanıcının bilinçli olarak başlattığı yeni bildirim yeni bir kimlik alır. Ayrı kişilerce yapılan farklı bildirimlerin her biri korunur. İptal talebi sadece sahiplik ve açık durum denetiminden sonra yazılır. Yinelenen talep aynı bekleyen kayda karşılık gelir. Operatör kararı ile bildirim durumunun değişmesi gerekiyorsa birlikte kaydedilir. Açık, bağlı ve kapalı yaşam döngüsü durumları inceleme sonucundan bağımsızdır. Yol kesimi süreleri pozitif olmalı ve rota kesimleri birbirine bağlanmalıdır. Eksik veya eski konum, kapanma ve müsaitlik bilgisinin etkisi örneklerde ayrıca gösterilir.
 
 ## 6. Veri hazırlama ve CBS yöntemi
 
@@ -79,7 +81,7 @@ Yabancı anahtarlar, zorunlu alanlar ve durum kısıtları şemada tanımlanır.
 | Sorgu | Çıktı ve değerlendirme |
 | --- | --- |
 | S1 · Aday olaylar | Bildirilen konumu olan çağrıya yakın açık olaylar. Uzaklık, zaman farkı ve konum kesinliği birlikte gösterilir. Konum sonradan gelirse sorgu yeniden çalıştırılabilir. |
-| S2 · Olayın bildirimleri | Olayla ilişkili çağrılar, son karar, güncel ek bilgi ve güncellenme zamanı. Özet, görevle ilgili minimum alanlarla sınırlıdır. |
+| S2 · Olayın bildirimleri | Olayla ilişkili çağrılar, son karar, varsa iptal talebi veya inceleme sonucu, güncel ek bilgi ve güncellenme zamanı. Özet, görevle ilgili minimum alanlarla sınırlıdır. |
 | S3 · Ambulans adayları | Müsait örnek ambulansların olay noktasına mesafe sırası ve konum verisinin zamanı. |
 | S4 · Kapanmadan etkilenen rotalar | Senaryo anında kapalı olan veya durumu belirsiz kesimleri kullanan adaylar ve nedenleri. |
 | S5 · Kullanılabilir rotalar | Geçerli ve açık adayların tahmini süre sırası; hiçbir açık aday yoksa açıklamalı sonuç. |
@@ -94,6 +96,9 @@ Sonuçlar için beklenen/elde edilen karşılaştırması hazırlanır. Bilinen 
 | Bilgi girilmeden ekranın kapanması | İlk bildirim kuyrukta incelenebilmeli. Ek bilgi boşluğu kendiliğinden öncelik veya eşleşme kararı üretmemeli. |
 | Ek bilgi geç geldi veya kaydetme onaylanmadı | Başarılı ek bilgi aynı kaydı güncellemeli. Başarısız güncelleme ilk kaydı etkilememeli. Konum gelirse adaylar yeniden sorgulanabilmeli; bağlantı ve görevlendirme operatör kararına bağlı kalmalı. |
 | Başkasına ait ya da kapanmış kayda ek bilgi girilmesi | Güncelleme reddedilmeli ve çağrı kaydı değişmemeli. Vaka kartı doğrulaması ayrıca kontrol edilmeli. |
+| Yanlış dokunma veya tekrarlanan iptal talebi | Bildirim sahibi aynı kayıt için bir bekleyen talep açabilir. Karara kadar bildirim açık kalır. Kapanmış ya da başkasının bildirimi değişmez. |
+| Başka kullanıcıların bildirimleri veya aktif görevin etkilenmesi | İptal talebi yalnızca ilgili bildirimi işaretler. Bağlı diğer bildirimler ve aktif görevlendirme otomatik kapanmaz. |
+| Belirsiz bildirimin kasıtlı sayılması | Sıklık, eksik konum, boş açıklama veya tek başına doğrulanamama sonuç üretmez. Operatör gerekçe yazar. Kasıt için senaryoda açık kanıt aranır ve yeni çağrılar bağımsız incelenir. |
 | Yakın iki olayın karışması veya bir olayın kaçırılması | Eşleşme açıklanır ve operatör kararı gerekir. İki yakın ama ayrı olay testi farklı olay kayıtlarıyla tamamlanır. Eşik dışındaki benzer bildirim elle incelenebilir. |
 | Yeni bildirimin kötüye kullanım sayılması | Bildirim sıklığına dayalı kota, kişi puanı ve otomatik engel uygulanmaz. Durum değişikliği bildirimi yeni çağrı kaydı olarak korunur ve açık olaya eklenebilir. |
 | Hatalı, eksik veya teyitsiz konum | Konum kesinliği ve zaman görünür. Eksik konumda operatör incelemesi sürer, yanlış kesinlikte bir nokta gösterilmez. |
@@ -111,7 +116,7 @@ Sonuçlar için beklenen/elde edilen karşılaştırması hazırlanır. Bilinen 
 
 Model, baştan yapay oluşturulan çağrı ve vaka bilgileriyle çalışır. Gerçek hasta isimleri, telefon numaraları, kimlik bilgileri, kişiyle ilişkili konumlar, sağlık kayıtları, ekran görüntüleri ve erişim anahtarları GitHub'a yüklenmez. Herkese açık haritalarda işaretlenen olaylar yapay olay olarak belirtilir. Harita ve veri katmanlarının atıf, lisans ve yeniden dağıtım koşulları veri envanterinde yer alır.
 
-Serbest metin ve hassas konum, isim yazılmasa bile bir kişiyi dolaylı tanımlayabilir. Demo verisi, haritalar ve maketler yapay örneklerle hazırlanır. Git geçmişine gerçek metin, özel konum veya hasta bilgisi eklenmez. Kart erişim kaydı olay açıklamasını veya sağlık içeriğini kopyalamaz. Operatör, kullanıcı beyanını doğrulanmış bilgi ve ekiple paylaşılan görev özetinden ayrı görür. Formu atlamak bildirim gönderimini, erişilebilirliği veya incelemeyi engellemez.
+Serbest metin ve hassas konum, isim yazılmasa bile bir kişiyi dolaylı tanımlayabilir. Demo verisi, haritalar ve maketler yapay örneklerle hazırlanır. Git geçmişine gerçek metin, özel konum veya hasta bilgisi eklenmez. Kart erişim kaydı olay açıklamasını veya sağlık içeriğini kopyalamaz. Operatör, kullanıcı beyanını doğrulanmış bilgi ve ekiple paylaşılan görev özetinden ayrı görür. Formu atlamak bildirim gönderimini, erişilebilirliği veya incelemeyi engellemez. İptal talebi kullanıcı beyanı olarak, kasıt kararı ise gerekçeli operatör sonucu olarak tutulur. Talep tek başına kötüye kullanım işareti oluşturmaz. İnceleme sonuçları kişi profiline dönüştürülmez.
 
 ### Gerçek sistem düşünülürse
 
@@ -125,7 +130,7 @@ Gerçek uygulamaya geçiş için yetkili kurum değerlendirmesi, rol bazlı ve o
 
 ## 10. Demo ve teslim planı
 
-Demo üç çağrıyla başlar. İkinci bildirimin sahibi ilk kayıt onayından sonra örnek açıklama ekler. Operatör mevcut satırın güncellendiğini görür. İlk iki bildirim spor salonundaki aynı olaya aittir. Üçüncü çağrı yakın konumdaki farklı bir olayı bildirir. Operatör kararları sistemde görünür. Yol kapanması ilk rotayı eler ve açık alternatif haritada gösterilir. Atanan ekip kısa, yapay vaka kartını açabilir. İkinci bir denemede bütün rotalar kapatılarak boş sonuç gösterilir.
+Demo üç çağrıyla başlar. İkinci bildirimin sahibi ilk kayıt onayından sonra örnek açıklama ekler. Operatör mevcut satırın güncellendiğini görür. İlk iki bildirim spor salonundaki aynı olaya aittir. Üçüncü çağrı yakın konumdaki farklı bir olayı bildirir. Operatör kararları sistemde görünür. Yol kapanması ilk rotayı eler ve açık alternatif haritada gösterilir. Atanan ekip kısa, yapay vaka kartını açabilir. Ayrı testlerde bütün rotalar kapatılır, yanlış dokunma için iptal talebi açılır ve kasıtlı olduğu simülasyonda açıkça belirtilen bildirim gerekçesiyle incelenir. Gerçek bir durumun kötüleşmesi nedeniyle yapılan tekrar bildirim de ayrı örnek olarak sınanır.
 
 | Tarih | Teslim ve kontrol |
 | --- | --- |
@@ -145,6 +150,8 @@ Demo üç çağrıyla başlar. İkinci bildirimin sahibi ilk kayıt onayından s
 | G2-02 · Operatör değerlendirmesi | Konum eksik olsa bile bildirim kuyruğa düşer. Aday eşleşme tavsiye olarak gösterilir ve kullanıcı bilgisi üzerinden ret uygulanmaz. |
 | G2-03 · Olay ve karar geçmişi | Operatör mevcut olaya bağlayabilir, yeni olay açabilir veya bağı ayırabilir. Karar geçmişi ve çağrı kaydı korunur. |
 | G2-04 · Görevlendirme ve rota | Aktif görev çakışması engellenir. Rotaya ilişkin sorgular atama bağlamında çalışır. Açık rota kalmadığında sonuç açıkça gösterilir. |
+| G2-07 · İptal talebi | Bildiren kendi açık kaydı için onaylı bir talep gönderebilir. Operatör gerekçeli karar verir. Diğer bildirimler ve ekip ataması otomatik değişmez. |
+| G2-08 · Şüpheli bildirim incelemesi | Operatör şüpheyi ve sonucunu ayrı kaydeder. Açık kanıt yokken kasıt kararı yazılmaz. Yeni bildirimler normal kuyruğa düşer. |
 | G2-05 · Ekip erişimi | Görev ayrıntılarına aktif ataması olan ekip erişebilir. İsteğe bağlı yapay vaka kartı, eşleşme doğrulandığında açılır. |
 
 ## PDF değerlendirmesi ve kalan işler

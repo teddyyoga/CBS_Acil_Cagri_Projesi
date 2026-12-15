@@ -12,6 +12,8 @@ Soldaki ekran ilk bildirimi tek dokunuşla gönderir. Sağdaki ekran, sunucu kay
 
 Bu sıra, tek tuşlu gönderimi korur ve ayrıntıları kullanıcı hazır olduğunda alır. Arayüzde kimlik, telefon, teşhis veya sağlık geçmişi alanı bulunmaz. Demo formu yalnızca yapay örnek metin ve konumlarla kullanılır. Bir alanın boş bırakılması ile açıkça **Belirtemiyorum** seçilmesi ayırt edilir.
 
+**Yanlışlıkla gönderdim** seçeneği formun altında yer alır. Kullanıcı talebi onayladığında sunucudan **İptal talebi iletildi** geri bildirimi gelir. Onay gelmezse ekranda talebin doğrulanamadığı belirtilir. Kullanıcı yalnızca kendi açık bildirimi için talep oluşturabilir. Kayıt operatör kararı bekler.
+
 ## 2. Operatör
 
 ![Bildirim kuyruğu, şematik harita ve seçili bildirimin karar paneli](assets/ekran/operator.svg)
@@ -20,6 +22,8 @@ Bu sıra, tek tuşlu gönderimi korur ve ayrıntıları kullanıcı hazır oldu�
 2. **Harita** kullanıcının bildirdiği konumu ve varsa operatörün doğruladığı olay noktasını farklı simgelerle gösterir. Aday eşleşmenin 42 metre ve 2 dakika farkı maket örneğidir. Eksik konumda kayıt kuyrukta kalır. Sonradan konum gelirse operatör aday aramasını yeniden çalıştırabilir.
 3. **Karar paneli** kullanıcı beyanını ve güncelleme saatini gösterir. Operatör mevcut olaya bağlayabilir, ayrı olay açabilir veya incelemeye devam edebilir. Yeni ek bilgi bu kararı, doğrulanmış olay noktasını veya ambulans atamasını otomatik değiştirmez. Operatör olay için gerekli özeti gözden geçirip ekip görünümüne aktarır.
 
+**İptal ve inceleme işlemleri.** Kuyruk, iptal talebini ilgili bildirimde gösterir. Operatör **İptal talebini incele** ekranında bağlı diğer bildirimleri ve aktif görev durumunu görür. **Şüpheli bildirimi incele** seçeneği gerekçe ve bulgu ister. İnceleme açmak ile bildirimi kapatmak farklı işlemlerdir. Örneğin bir olay noktasında ekip bulguya ulaşmazsa sonuç **doğrulanamadı** olabilir. Bu gözlem tek başına kasıt kararı için yeterli değildir.
+
 ## 3. Görevlendirilen ambulans ekibi
 
 ![Aktif görevin rota seçenekleri ve kilitli vaka kartı](assets/ekran/ekip.svg)
@@ -27,6 +31,8 @@ Bu sıra, tek tuşlu gönderimi korur ve ayrıntıları kullanıcı hazır oldu�
 Harita olay konumunu, kapalı kesimi ve kullanılabilir adayı gösterir. **6 dk** senaryonun örnek süresidir. Rota A, kapanma nedeniyle elenmiştir. Açık aday bulunamazsa kartta bu durum ve elenme gerekçesi yazıyla gösterilir.
 
 Görev ayrıntılarını aktif ataması olan ekip görür. Kullanıcı açıklaması, operatörün görev için paylaştığı kısa olay özeti üzerinden aktarılır. İsteğe bağlı yapay vaka kartı, örnek hasta eşleşmesi doğrulanana kadar kilitli kalır. Bildiren kişi ile olaydan etkilenen kişi farklı olabilir. Kart kilitliyken rota ve görev ekranı kullanılabilir. Kart erişim kaydında zaman, rol veya ekip ve sonuç tutulur.
+
+İptal talebi ekip görevini kendiliğinden değiştirmez. Aktif göreve ilişkin değişiklik, operatörün ayrı kararı sonrası ekip ekranına iletilir.
 
 ## Görsel dil ve erişilebilirlik
 
@@ -40,5 +46,8 @@ Görev ayrıntılarını aktif ataması olan ekip görür. Kullanıcı açıklam
 2. Operatör B-104'ü aynı olaya bağlar. Yakındaki üçüncü bildirim ayrı bir olay açar. Bir yanlış eşleşme örneğinde bağ ayrılır ve karar geçmişi korunur.
 3. Ambulans atanır. Kapalı yoldan geçen rota elenir. Açık aday yoksa ekranda sonuç belirtilir.
 4. Ekip olay özetini görür. Yapay vaka kartı ayrı bir yetki ve örnek eşleşme kontrolüyle açılır.
+
+5. Yanlış dokunma örneğinde kullanıcı iptal talebi yollar. Operatörün kararı görünür ve diğer bildirimlerin kendi akışında kaldığı gösterilir.
+6. Açık kanıt içeren yapay bir kasıt senaryosu, yeni bilgi veren meşru bir tekrar bildirimle karşılaştırılır.
 
 [Veri modeli ve kabul ölçütleri](README.md#5-veri-modeli-ve-bütünlük) · [Dört diyagram ve okuma rehberi](DIYAGRAMLAR.md)

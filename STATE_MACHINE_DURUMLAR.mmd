@@ -26,6 +26,8 @@ stateDiagram-v2
 
     Bagli --> Inceleme : Operatör yanlış bağı ayırdı
     Bagli --> Kapali : Bağlı olay kapandı
+    Inceleme --> Kapali : Operatör gerekçeli kapatma kararı verdi
+    Bagli --> Kapali : Operatör bildirimi ayrı olarak kapattı
     Kapali --> [*]
-    note right of Bagli : Ek bilgi açık durumda akışı değiştirmez
+    note right of Bagli : Ek bilgi, iptal talebi ve şüphe kaydı durumu değiştirmez
     note right of Kapali : Ek bilgi düzenlemesi kapanır

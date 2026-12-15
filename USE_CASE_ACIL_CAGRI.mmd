@@ -20,19 +20,22 @@ flowchart LR
         subgraph B["Bildirim"]
             B1(["Tek tuşla bildir ve sonucu gör"])
             B2(["İsteğe bağlı açıklama veya konum ekle"])
+            B3(["Yanlışlıkla gönderim için iptal talebi ilet"])
         end
         subgraph D["Operatör değerlendirmesi"]
             D1(["Bildirimi ve ek bilgiyi incele"])
             D2(["Aday eşleşmeyi gör, bağla veya ayrı olay aç"])
             D3(["Ambulans ata ve aday rotaları karşılaştır"])
+            D4(["İptal talebini değerlendir ve karar ver"])
+            D5(["Şüpheli bildirimi gerekçeyle incele"])
         end
         subgraph G["Ekip görevi"]
             G1(["Olay konumunu ve rota durumunu gör"])
             G2(["Doğrulanmış yapay vaka kartını gör"])
         end
     end
-    U --- B1 & B2
-    O --- D1 & D2 & D3
+    U --- B1 & B2 & B3
+    O --- D1 & D2 & D3 & D4 & D5
     E --- G1 & G2
     classDef role fill:#123549,stroke:#123549,color:#fff
     class U,O,E role
