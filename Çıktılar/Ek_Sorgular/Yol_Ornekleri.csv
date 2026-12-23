@@ -1,0 +1,16 @@
+"osm_id","name","fclass","oneway","maxspeed","bridge","tunnel","uzunluk_metre"
+"4418060","İsmet İnönü Bulvarı","primary","F",0,"F","F",196.02
+"4632704","Nene Hatun Caddesi","secondary","F",0,"F","F",126.95
+"4632705","John F. Kennedy Caddesi","tertiary","F",0,"F","F",669.46
+"4632714","Hoşdere Caddesi","residential","F",0,"F","F",242.75
+"4634108","","residential","F",0,"F","F",165.53
+"4634899","Tunus Caddesi","tertiary","F",0,"F","F",1069.40
+"4634902","Gökçek Sokak","residential","B",50,"F","F",347.68
+"4634904","Karanfil Sokağı","residential","F",0,"F","F",473.69
+"4634907","Olgunlar Caddesi","residential","F",0,"F","F",77.06
+"4634909","","primary_link","F",0,"F","F",194.85
+"4634910","","primary","F",0,"F","F",20.28
+"4634911","Hakkı Turayliç Caddesi","secondary","F",0,"F","F",67.75
+"4634920","İsmet İnönü Bulvarı","primary","F",70,"F","T",449.45
+"4634921","İsmet İnönü Bulvarı","primary","F",70,"F","F",276.94
+"4635122","Kumrular Caddesi","tertiary","F",0,"F","F",504.39

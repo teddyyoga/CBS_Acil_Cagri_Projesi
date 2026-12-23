@@ -1,0 +1,14 @@
+"no","tablo","beklenen","mevcut","toplam_kayit","pk","bagli_tablolar","tutarsiz_satir","kontrol","esik_200_eksik"
+1,"bolge",200,200,37780,1,"",0,"OK",0
+2,"kullanici",300,300,37780,1,"",0,"OK",0
+3,"yol_kesimi",7029,7029,37780,1,"bolge",0,"OK",0
+4,"ambulans",200,200,37780,1,"bolge",0,"OK",0
+5,"olay",300,300,37780,1,"bolge",0,"OK",0
+6,"cagri",470,470,37780,1,"bolge kullanici olay",0,"OK",0
+7,"cagri_karari",500,500,37780,1,"cagri kullanici olay olay",0,"OK",0
+8,"gorevlendirme",300,300,37780,1,"ambulans kullanici olay",0,"OK",0
+9,"aday_rota",200,200,37780,1,"gorevlendirme",0,"OK",0
+10,"rota_kesimi",27601,27601,37780,1,"aday_rota yol_kesimi",0,"OK",0
+11,"yol_kapanmasi",200,200,37780,1,"yol_kesimi",0,"OK",0
+12,"vaka_ozeti",225,225,37780,1,"olay",0,"OK",0
+13,"erisim_kaydi",255,255,37780,1,"gorevlendirme kullanici vaka_ozeti",0,"OK",0

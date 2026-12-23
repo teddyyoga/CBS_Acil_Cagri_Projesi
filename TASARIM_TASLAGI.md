@@ -1,6 +1,6 @@
 # Acil bildirim ve ambulans rota simülasyonu · Ekran tasarımı
 
-Bu taslak üç rolün aynı yapay olayı nasıl takip ettiğini gösterir. Görseller statik arayüz maketidir. Pilot çalışma alanı henüz seçilmedi. Haritalardaki çizgiler, noktalar, süreler ve açıklamalar öğretim amaçlı örneklerdir.
+Bu taslak üç rolün aynı yapay olayı nasıl takip ettiğini gösterir. Görseller statik arayüz maketidir. Tasarım birden fazla çalışma bölgesine uyarlanabilir. İlk demo için Ankara ve Seattle’dan küçük pilot alanlar seçilecek. Haritalardaki çizgiler, noktalar, süreler ve açıklamalar öğretim amaçlı örneklerdir.
 
 ## 1. Bildirim gönderen kullanıcı
 
@@ -33,6 +33,8 @@ Harita olay konumunu, kapalı kesimi ve kullanılabilir adayı gösterir. **6 dk
 Görev ayrıntılarını aktif ataması olan ekip görür. Kullanıcı açıklaması, operatörün görev için paylaştığı kısa olay özeti üzerinden aktarılır. İsteğe bağlı yapay vaka kartı, örnek hasta eşleşmesi doğrulanana kadar kilitli kalır. Bildiren kişi ile olaydan etkilenen kişi farklı olabilir. Kart kilitliyken rota ve görev ekranı kullanılabilir. Kart erişim kaydında zaman, rol veya ekip ve sonuç tutulur.
 
 İptal talebi ekip görevini kendiliğinden değiştirmez. Aktif göreve ilişkin değişiklik, operatörün ayrı kararı sonrası ekip ekranına iletilir.
+
+Uygulama tasarımında görevli ekip varışı **Olay yerine ulaştık** işlemiyle kaydeder. Operatör, atama ve varış saatini, aradaki süreyi ve bölgeye ait günlük, haftalık ve aylık özetleri görebilir. Açık rota için gösterilen tahmin, kaydedilmiş varış süresinden ayrı tutulur.
 
 ## Görsel dil ve erişilebilirlik
 

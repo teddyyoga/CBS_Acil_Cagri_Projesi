@@ -4,9 +4,9 @@ Bu sayfadaki dört çizim aynı senaryoyu farklı açılardan gösterir. Her ba�
 
 ## 1. ER diyagramı · Hangi veriler birbiriyle bağlı?
 
-![On bir varlık içeren ER modeli](assets/diyagram/ER_CAGRI_OLAY.svg)
+![On üç varlık içeren ER modeli](assets/diyagram/ER_CAGRI_OLAY.svg)
 
-Önce **Bildirim → Olay** bağlantısını izle. Bir bildirim inceleme sırasında bir olaya bağlı olmayabilir. Bir olay birden çok bildirimi barındırabilir. **Operatör Kararı** önceki ve yeni olay bağlarını, ayrıca iptal talebini ve şüpheli bildirim incelemesini kaydeder. İşlem rolü, karar türü ve inceleme sonucu ayrı alanlardır. Ardından **Olay → Görevlendirme → Aday Rota → Rota Adımı** zincirini izle. **Yol Kapanması** ilgili yol kesimine bağlıdır. **Yapay Vaka Kartı** isteğe bağlı ve olay başına en çok bir tanedir. PK birincil, FK yabancı, UK benzersiz anahtarı gösterir. Karga ayağı birden çok kaydı, daire isteğe bağlı bağlantıyı gösterir. Önceki ve yeni olay için aynı varlığa giden iki yabancı anahtar, görselde tek bağlantı etiketiyle gruplanmıştır.
+**Çalışma Bölgesi** çağrı, olay, ambulans ve yolların coğrafi kapsamını belirler. **Kullanıcı** bildirim sahibini, işlemi yapan kişiyi ve ekip erişimini görünür kılar. **Görevlendirme** atama ve varış zamanlarını tutar. Önce **Bildirim → Olay** bağlantısını izle. Bir bildirim inceleme sırasında bir olaya bağlı olmayabilir. Bir olay birden çok bildirimi barındırabilir. **Operatör Kararı** önceki ve yeni olay bağlarını, ayrıca iptal talebini ve şüpheli bildirim incelemesini kaydeder. İşlem rolü, karar türü ve inceleme sonucu ayrı alanlardır. Ardından **Olay → Görevlendirme → Aday Rota → Rota Adımı** zincirini izle. **Yol Kapanması** ilgili yol kesimine bağlıdır. **Yapay Vaka Kartı** isteğe bağlı ve olay başına en çok bir tanedir. PK birincil, FK yabancı, UK benzersiz anahtarı gösterir. Karga ayağı birden çok kaydı, daire isteğe bağlı bağlantıyı gösterir. Önceki ve yeni olay için aynı varlığa giden iki yabancı anahtar, görselde tek bağlantı etiketiyle gruplanmıştır.
 
 [Görseli aç](assets/diyagram/ER_CAGRI_OLAY.svg) · [Mermaid kaynağı](ER_CAGRI_OLAY.mmd)
 

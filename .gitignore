@@ -1,0 +1,10 @@
+# Yerel yedek ve geçici QGIS dosyaları
+/Veritabani_Yedegi/
+*.qgz~
+*.qgs~
+*.gpkg-wal
+*.gpkg-shm
+*.gpkg-journal
+Thumbs.db
+.DS_Store
+/Rapor/GMT352_*_[0-9]*.pdf

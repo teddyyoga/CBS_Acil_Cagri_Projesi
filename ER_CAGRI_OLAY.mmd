@@ -13,6 +13,14 @@ config:
 ---
 erDiagram
     direction TB
+    BOLGE ||..o{ CAGRI : "bildirim bölgesi"
+    BOLGE ||..o{ OLAY : "olay bölgesi"
+    BOLGE ||..o{ AMBULANS : "araç bölgesi"
+    BOLGE ||..o{ YOL_KESIMI : "yol bölgesi"
+    KULLANICI ||..o{ CAGRI : "bildiren"
+    KULLANICI ||..o{ CAGRI_KARARI : "işlemi yapan"
+    KULLANICI ||..o{ GOREVLENDIRME : "sorumlu ekip üyesi"
+    KULLANICI ||..o{ ERISIM_KAYDI : "erişen"
     OLAY o|..o{ CAGRI : "güncel bağlantı"
     CAGRI ||..o{ CAGRI_KARARI : "karar geçmişi"
     OLAY o|..o{ CAGRI_KARARI : "önceki ve yeni olay"
@@ -25,10 +33,23 @@ erDiagram
     OLAY ||..o| VAKA_OZETI : "yapay vaka kartı"
     VAKA_OZETI ||..o{ ERISIM_KAYDI : "erişim geçmişi"
 
+    BOLGE["Çalışma Bölgesi"] {
+        bigint bolge_id PK
+        text ulke_kodu
+        text sehir
+        text saat_dilimi
+        polygon pilot_siniri
+    }
+    KULLANICI["Kullanıcı"] {
+        bigint kullanici_id PK
+        text yapay_kullanici_kodu UK
+        text rol
+    }
     CAGRI["Bildirim"] {
         bigint cagri_id PK
         uuid gonderim_id UK
-        text sahibi_oturum_kodu
+        bigint bolge_id FK
+        bigint bildiren_kullanici_id FK
         datetime bildirim_zamani
         point bildirilen_konum
         text konum_kesinligi
@@ -39,6 +60,7 @@ erDiagram
     }
     OLAY["Olay"] {
         bigint olay_id PK
+        bigint bolge_id FK
         point dogrulanan_konum
         text durum
     }
@@ -50,12 +72,13 @@ erDiagram
         datetime karar_zamani
         text islem_turu
         text islem_rolu
-        text islem_yapan_kodu
+        bigint islem_yapan_kullanici_id FK
         text sonuc
         text gerekce
     }
     AMBULANS["Ambulans"] {
         bigint ambulans_id PK
+        bigint bolge_id FK
         point mevcut_konum
         text musaitlik
     }
@@ -63,6 +86,9 @@ erDiagram
         bigint gorevlendirme_id PK
         bigint olay_id FK
         bigint ambulans_id FK
+        bigint ekip_kullanici_id FK
+        timestamptz atama_zamani
+        timestamptz varis_zamani "Varış olunca doldurulur"
         text durum
     }
     ADAY_ROTA["Aday Rota"] {
@@ -78,6 +104,7 @@ erDiagram
     }
     YOL_KESIMI["Yol Kesimi"] {
         bigint kesim_id PK
+        bigint bolge_id FK
         linestring geometri
         numeric ornek_sure_sn
     }
@@ -96,6 +123,7 @@ erDiagram
     ERISIM_KAYDI["Kart Erişim Kaydı"] {
         bigint erisim_id PK
         bigint vaka_id FK
+        bigint erisen_kullanici_id FK
         datetime erisim_zamani
         text sonuc
     }
